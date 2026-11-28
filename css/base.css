@@ -1,0 +1,15 @@
+/*! Navy Design System — diekstrak dari kode sumber aplikasi (Restaurant Table Booking). Jangan ubah nilai token tanpa memperbarui dokumentasi. */
+/* ===== base.css — reset, elemen dasar, helper ===== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg-primary); color: var(--text-primary);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: background-color .3s, color .3s; }
+input, select, textarea, button { font-family: inherit; }
+input, select, textarea { font-size: 16px; touch-action: manipulation; color: var(--text-primary); }
+a { color: var(--link); }
+code { font-size: .92em; padding: 1px 6px; border-radius: var(--r-chip); background: rgba(var(--navy-accent-rgb), .1); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* no underline anywhere — links, buttons, hovers, <u>; state shows by colour (line-through on void rows stays) */
+a, a:hover, a:focus, a:active, u, .btn, .btn:hover, .set-link, .tb-link, .auth-link { text-decoration: none; }

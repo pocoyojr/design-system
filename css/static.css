@@ -1,0 +1,16 @@
+/*! static.css — adaptor untuk mockup HTML statis. Menggantikan logika React aplikasi sumber yang memindah/menyembunyikan elemen per ukuran layar.
+ *  Pasangannya ada di js/ds.js (filter header dipindah ke .hf-bar di phone). Tidak ada di kode sumber asli. */
+@media (min-width: 769px) { .hf-bar { display: none; } .ds-phone { display: none !important; } }
+@media (max-width: 768px) { .ds-desk { display: none !important; } }
+/* modal statis: tersembunyi lewat atribut hidden, dibuka DS.openModal() / [data-ds-open] */
+.modal-overlay[hidden], .rs-layer[hidden] { display: none !important; }
+/* 360° View ditampilkan inline (dokumentasi / mockup halaman detail) */
+.v360.is-inline { width: 100%; max-width: none; height: 640px; max-height: none; border: 1px solid var(--border-color); }
+/* blok kode di showcase / dokumentasi */
+.ds-code { position: relative; margin-top: 14px; border: 1px solid var(--border-color); border-radius: var(--r-ctrl); background: var(--bg-primary); }
+.ds-code pre { margin: 0; padding: 14px 16px; max-height: 360px; overflow: auto; font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text-primary); white-space: pre; tab-size: 2; }
+.ds-code .ds-copy { position: absolute; top: 8px; right: 8px; }
+/* atribut hidden harus menang atas display milik komponen */
+.sb-nohit[hidden], .sb-sec[hidden], .sidebar-menu li[hidden], [data-pane-of][hidden] { display: none !important; }
+/* modal statis yang tersembunyi tidak boleh menyembunyikan FAB di phone */
+@media (max-width: 768px) { body:not(:has(.sidebar.mobile-open, .modal-overlay:not([hidden]))) .hdr-sheet .head-btn.primary { visibility: visible; } }

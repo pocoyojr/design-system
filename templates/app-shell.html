@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id" data-ui="soft" data-shape="squared" data-sb="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>App Shell — Navy Design System</title>
+  <!-- 1. Tema sebelum paint (salinan js/ds-boot.js) -->
+  <script>(function(){var r=document.documentElement,L=null;try{L=JSON.parse(localStorage.getItem('app_look')||'null')}catch(e){}var v=(L&&L.vars)||{};Object.keys(v).forEach(function(k){if(k.indexOf('--')===0)r.style.setProperty(k,v[k])});if(L){r.setAttribute('data-ui',L.style||'soft');r.setAttribute('data-shape',L.shape||'squared');r.setAttribute('data-sb',L.sidebar||'light')}try{if(localStorage.getItem('appThemeMode')==='dark')r.classList.add('dark-mode')}catch(e){}})();</script>
+  <!-- 2. CDN (versi persis dari kode sumber). Tabulator CSS HARUS sebelum ds.css -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/css/tabulator.min.css">
+  <!-- 3. Design system -->
+  <link rel="stylesheet" href="../css/ds.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ===== SIDEBAR: rail ikon + panel ===== -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="sb-rail">
+        <button type="button" class="sb-rail-logo" aria-label="Home"><img class="sb-logo" src="../assets/logo.svg" alt=""></button>
+        <ul class="sb-rail-list">
+          <li><button type="button" class="active" aria-label="Dashboard" data-page><i class="fas fa-gauge-high"></i></button></li>
+          <li><button type="button" aria-label="Search pages" onclick="document.querySelector('.sb-find input').focus()"><i class="fas fa-magnifying-glass"></i></button></li>
+          <li><button type="button" aria-label="Notifications" data-page><i class="fas fa-bell"></i></button><em class="nav-pill">3</em></li>
+          <li><button type="button" aria-label="Users" data-page><i class="fas fa-users"></i></button></li>
+          <li><button type="button" aria-label="Activity Logs" data-page><i class="fas fa-clock-rotate-left"></i></button></li>
+        </ul>
+        <ul class="sb-rail-list sb-rail-foot">
+          <li><button type="button" id="sbMode" role="switch" aria-checked="false" aria-label="Dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button></li>
+          <li class="ds-desk"><div class="tool-wrap"><button type="button" class="tool-btn" aria-label="Theme"><i class="fas fa-palette"></i></button><div class="tool-menu theme-menu" data-ds-theme-menu></div></div></li>
+          <li><button type="button" aria-label="My Account" data-page><i class="fas fa-circle-user"></i></button></li>
+          <li><button type="button" aria-label="UI Customization" data-page><i class="fas fa-sliders"></i></button></li>
+          <li class="sb-user">
+            <div class="sb-user-menu" role="menu">
+              <span class="sb-user-txt"><strong>Ayu Lestari</strong><small>Admin</small></span>
+              <button type="button" role="menuitem"><i class="fas fa-circle-user"></i> My Account</button>
+              <button type="button" role="menuitem"><i class="fas fa-gear"></i> Settings</button>
+              <button type="button" role="menuitem" class="danger"><i class="fas fa-right-from-bracket"></i> Logout</button>
+            </div>
+            <button type="button" class="sb-user-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu"><img class="sb-avatar" src="../assets/logo.svg" alt=""></button>
+          </li>
+        </ul>
+      </div>
+      <div class="sb-panel">
+        <div class="sb-brand"><strong class="sb-name">Restaurant Table Booking</strong>
+          <button type="button" class="sb-icon-btn" data-ds="sb-collapse" aria-label="Collapse sidebar"><i class="fas fa-table-columns"></i><i class="fas fa-xmark sb-x"></i></button></div>
+        <div class="sb-search"><label class="sb-find"><i class="fas fa-magnifying-glass"></i><input type="search" placeholder="Search pages" aria-label="Search pages"><kbd>/</kbd></label></div>
+        <div class="sb-scroll">
+          <div class="sb-sec"><div class="sb-head">Menu</div><ul class="sidebar-menu">
+            <li><button type="button" class="active"><i class="fas fa-gauge-high"></i><span>Dashboard</span></button></li>
+            <li><button type="button"><i class="fas fa-table-cells-large"></i><span>Floor</span></button></li>
+            <li data-pill><button type="button"><i class="fas fa-calendar-check"></i><span>Reservations</span></button><em class="nav-pill">12</em></li>
+            <li><button type="button"><i class="fas fa-clipboard-list"></i><span>Orders</span></button></li>
+            <li><button type="button"><i class="fas fa-fire-burner"></i><span>Kitchen Display</span></button></li>
+            <li><button type="button"><i class="fas fa-file-invoice-dollar"></i><span>Bills</span></button></li>
+          </ul></div>
+          <div class="sb-sec"><div class="sb-head">System</div><ul class="sidebar-menu">
+            <li><button type="button"><i class="fas fa-users"></i><span>Users</span></button></li>
+            <li><button type="button"><i class="fas fa-user-shield"></i><span>Roles &amp; Permissions</span></button></li>
+            <li><button type="button"><i class="fas fa-gear"></i><span>Settings</span></button></li>
+          </ul></div>
+          <small class="sb-nohit" hidden><i class="fas fa-magnifying-glass"></i> No pages match “<span></span>”</small>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-overlay"></div>
+
+    <!-- ===== KONTEN ===== -->
+    <main class="main-content">
+      <div class="header">
+        <div class="head-title"><span class="head-ico"><i class="fas fa-users"></i></span>
+          <div class="head-txt"><h1>Users</h1>
+            <nav class="head-crumbs" aria-label="Breadcrumb"><button type="button"><i class="fas fa-house"></i> Home</button>
+              <i class="fas fa-chevron-right crumb-sep"></i><span>System</span><i class="fas fa-chevron-right crumb-sep"></i><span class="crumb-now" aria-current="page">Users</span></nav></div></div>
+        <div class="head-actions">
+          <div class="head-filters">
+            <div class="hf-strip">
+              <div class="hf-field"><i class="fas fa-magnifying-glass"></i><input type="search" placeholder="Search users…" aria-label="Search"></div>
+              <button type="button" class="hf-toggle" aria-expanded="false"><i class="fas fa-sliders"></i> Filters <em>1</em></button>
+              <div class="hf-field"><i class="fas fa-user-tag"></i><select class="ds-select" data-placeholder="All roles" aria-label="Role"><option value="">All roles</option><option>Admin</option><option>Manager</option><option>Waiter</option><option>Chef</option></select></div>
+              <div class="hf-seg" role="group" aria-label="Quick ranges"><button type="button" class="is-on">Today</button><button type="button">7 days</button><button type="button">30 days</button></div>
+              <button type="button" class="hf-clear" aria-label="Clear filters" title="Clear filters"><i class="fas fa-filter-circle-xmark"></i><span>Clear filters</span></button>
+            </div>
+          </div>
+          <div class="hdr-sheet">
+            <div class="hdr-sheet-page"><div class="head-btns">
+              <button type="button" class="head-btn primary" data-tip="Add User" aria-label="Add User" data-ds-open="#userModal"><i class="fas fa-plus"></i><span>Add User</span></button>
+              <button type="button" class="head-btn" data-tip="Export CSV" aria-label="Export CSV"><i class="fas fa-file-csv"></i><span>Export CSV</span></button>
+              <button type="button" class="head-btn" data-tip="Print" aria-label="Print"><i class="fas fa-print"></i><span>Print</span></button>
+            </div></div>
+            <div class="hdr-sheet-app">
+              <div class="tool-wrap"><button type="button" class="tool-btn" data-ds="dark" aria-label="Dark mode"><i class="fas fa-moon"></i><span class="hdr-tool-lbl">Dark mode</span></button></div>
+              <div class="tool-wrap"><button type="button" class="tool-btn" aria-label="Theme"><i class="fas fa-palette"></i><span class="hdr-tool-lbl">Theme</span></button><div class="tool-menu theme-menu" data-ds-theme-menu></div></div>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="hdr-search-wrap ds-desk"><label class="hdr-search"><i class="fas fa-magnifying-glass"></i><input type="search" placeholder="Search pages, users…" aria-label="Search"><span class="hdr-kbd">/</span></label></div>
+            <div class="tool-wrap ds-desk"><button type="button" class="tool-btn" aria-label="Theme" title="Theme"><i class="fas fa-palette"></i></button><div class="tool-menu theme-menu" data-ds-theme-menu></div></div>
+            <div class="tool-wrap ds-desk"><button type="button" class="tool-btn" data-ds="dark" aria-label="Dark mode" title="Dark mode"><i class="fas fa-circle-half-stroke"></i></button></div>
+            <div class="tool-wrap">
+              <button type="button" class="tool-btn" aria-label="Notifications" title="Notifications"><i class="fas fa-bell"></i><b class="tool-badge">3</b></button>
+              <div class="tool-menu notif-menu">
+                <div class="tool-head"><strong><i class="fas fa-bell"></i> Notifications</strong><button type="button" class="tool-link">Mark all read</button></div>
+                <div class="notif-body">
+                  <button type="button" class="notif-item unread"><span class="n-type n-success"><i class="fas fa-circle-check"></i></span><span><b>Bill paid</b><small>Table 4 · Rp 482.000</small><em>2 min ago</em></span></button>
+                  <button type="button" class="notif-item unread"><span class="n-type n-warning"><i class="fas fa-triangle-exclamation"></i></span><span><b>Booking late</b><small>Table 7 · Party of 6 is 15 min late</small><em>9 min ago</em></span></button>
+                  <button type="button" class="notif-item"><span class="n-type n-info"><i class="fas fa-circle-info"></i></span><span><b>New user</b><small>Rizky joined as Waiter</small><em>1 h ago</em></span></button>
+                </div>
+                <button type="button" class="tool-foot" data-close><i class="fas fa-list"></i> View all</button>
+              </div>
+            </div>
+            <div class="tool-wrap hdr-user-wrap">
+              <button type="button" class="hdr-user" aria-expanded="false" aria-label="Account menu"><img src="../assets/logo.svg" alt=""><span class="hdr-user-txt"><b>Ayu Lestari</b><small>Admin</small></span><i class="fas fa-chevron-down"></i></button>
+              <div class="tool-menu user-menu">
+                <div class="user-card"><img src="../assets/logo.svg" alt=""><span><b>Ayu Lestari</b><small>ayu@contoh.id</small></span></div>
+                <button type="button" class="menu-link"><i class="fas fa-circle-user"></i> My Account</button>
+                <button type="button" class="menu-link"><i class="fas fa-palette"></i> UI Customization</button>
+                <button type="button" class="menu-link"><i class="fas fa-gear"></i> Settings</button>
+                <button type="button" class="menu-link danger"><i class="fas fa-right-from-bracket"></i> Logout</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="hdr-more-btn" aria-label="More" aria-expanded="false"><i class="fas fa-ellipsis-vertical"></i></button>
+        </div>
+      </div>
+      <div class="hf-bar"><div class="head-filters"></div></div>
+
+      <div class="info-box-grid">
+        <div class="info-box"><span class="info-box-icon bg-info"><i class="fas fa-users"></i></span><span class="info-box-content"><span class="info-box-text">Total users</span><span class="info-box-number">24</span></span></div>
+        <div class="info-box"><span class="info-box-icon bg-success"><i class="fas fa-user-check"></i></span><span class="info-box-content"><span class="info-box-text">Active</span><span class="info-box-number">21</span></span></div>
+        <div class="info-box"><span class="info-box-icon bg-warning"><i class="fas fa-user-clock"></i></span><span class="info-box-content"><span class="info-box-text">Invited</span><span class="info-box-number">2</span></span></div>
+        <div class="info-box"><span class="info-box-icon bg-navy"><i class="fas fa-user-shield"></i></span><span class="info-box-content"><span class="info-box-text">Roles</span><span class="info-box-number">5</span></span></div>
+      </div>
+
+      <div class="data-section page-enter">
+        <div class="pipeline-stages" role="tablist">
+          <button type="button" role="tab" class="pipeline-stage active" style="--tone: var(--navy-primary)"><span class="pipeline-stage-name">All</span><span class="pipeline-stage-count">24</span></button>
+          <button type="button" role="tab" class="pipeline-stage" style="--tone: var(--success)"><span class="pipeline-stage-name">Active</span><span class="pipeline-stage-count">21</span></button>
+          <button type="button" role="tab" class="pipeline-stage" style="--tone: var(--warning)"><span class="pipeline-stage-name">Invited</span><span class="pipeline-stage-count">2</span></button>
+          <button type="button" role="tab" class="pipeline-stage" style="--tone: var(--danger)"><span class="pipeline-stage-name">Inactive</span><span class="pipeline-stage-count">1</span></button>
+        </div>
+        <div class="tb-bar">
+          <div class="tb-bulk"><span class="tb-bulk-n"><i class="fas fa-square-check"></i> <b id="selN">0</b> selected</span>
+            <button type="button" class="tb-bulk-btn" disabled><i class="fas fa-toggle-on"></i> Set status</button>
+            <button type="button" class="tb-bulk-btn danger" disabled><i class="fas fa-trash"></i> Delete</button></div>
+          <span class="tb-count">Showing 8 of 8 users</span>
+        </div>
+        <div id="usersTable" class="tb-table"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== BOTTOM NAV (phone) ===== -->
+  <nav class="mobile-bottom-nav" aria-label="Quick navigation">
+    <button type="button" class="mobile-nav-item"><i class="fas fa-gauge-high"></i><span>Home</span></button>
+    <button type="button" class="mobile-nav-item active" aria-current="page"><i class="fas fa-users"></i><span>Users</span></button>
+    <button type="button" class="mobile-nav-item"><i class="fas fa-gear"></i><span>Settings</span></button>
+    <button type="button" class="mobile-nav-item"><i class="fas fa-bell"></i><span>Alerts</span><em class="mobile-nav-pill">3</em></button>
+    <button type="button" class="mobile-nav-item" data-ds="sb-open"><i class="fas fa-bars"></i><span>More</span></button>
+  </nav>
+
+  <!-- ===== MODAL split: form kiri, preview kanan ===== -->
+  <div class="modal-overlay sheet" id="userModal" hidden>
+    <div class="modal modal-form modal-split is-md" role="dialog" aria-modal="true" aria-label="Add User">
+      <div class="modal-header"><h3><i class="fas fa-user-plus"></i> Add User</h3>
+        <div class="modal-header-tools"><button type="button" class="close-btn" aria-label="Close"><i class="fas fa-xmark"></i></button></div></div>
+      <div class="split-tabs" role="tablist"><button type="button" class="on" data-pane="form"><i class="fas fa-pen-to-square"></i> Form</button><button type="button" data-pane="preview"><i class="fas fa-eye"></i> Preview</button></div>
+      <div class="split-body">
+        <form class="split-form" id="userForm" onsubmit="event.preventDefault(); DS.closeModal(document.getElementById('userModal')); rsOk('User saved');">
+          <div class="form-grid">
+            <div class="form-group"><label><i class="fas fa-user"></i> Username *</label><input required placeholder="e.g. ayu"></div>
+            <div class="form-group"><label><i class="fas fa-envelope"></i> Email *</label><input type="email" required placeholder="nama@contoh.id"></div>
+            <div class="form-group"><label><i class="fas fa-user-tag"></i> Role *</label><select class="ds-select" required data-placeholder="Pick a role"><option value="">Pick a role</option><option>Admin</option><option>Manager</option><option>Waiter</option></select></div>
+            <div class="form-group"><label><i class="fas fa-lock"></i> Password *</label><div class="pwd-field"><input type="password" required><button type="button" class="pwd-eye" aria-label="Show password"><i class="fas fa-eye"></i></button></div><small>8+ characters</small></div>
+            <div class="form-full"><label class="toggle-row"><span>Active<small>Can sign in right away</small></span><input type="checkbox" class="toggle" checked></label></div>
+          </div>
+        </form>
+        <aside class="split-preview" aria-live="polite">
+          <div class="pv-label"><i class="fas fa-id-card"></i> Preview</div>
+          <div class="pv-card"><span class="pv-ava">AL</span><span class="pv-who"><strong>Ayu Lestari</strong><small>ayu@contoh.id</small></span><span class="pv-badge">Admin</span></div>
+          <div class="pv-label"><i class="fas fa-list-check"></i> Checks</div>
+          <ul class="pv-list"><li><i class="fas fa-circle-check"></i><span>Username is free</span></li><li class="warn"><i class="fas fa-triangle-exclamation"></i><span>Password is <b>weak</b></span></li><li class="muted"><i class="fas fa-envelope"></i><span>Invite email goes out on save</span></li></ul>
+        </aside>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn btn-secondary" data-ds-close><i class="fas fa-xmark"></i> Cancel</button><button type="submit" form="userForm" class="btn btn-primary"><i class="fas fa-floppy-disk"></i> Save</button></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/js/tabulator.min.js"></script>
+  <script src="../js/ds.js"></script>
+  <script>
+    { // data contoh (fiktif)
+      const rows = [
+        { id: 1, name: 'Ayu Lestari', email: 'ayu@contoh.id', role: 'Admin', status: 'Active', last: '2026-11-27' },
+        { id: 2, name: 'Budi Santoso', email: 'budi@contoh.id', role: 'Manager', status: 'Active', last: '2026-11-27' },
+        { id: 3, name: 'Citra Dewi', email: 'citra@contoh.id', role: 'Waiter', status: 'Active', last: '2026-11-26' },
+        { id: 4, name: 'Dimas Pratama', email: 'dimas@contoh.id', role: 'Chef', status: 'Invited', last: '' },
+        { id: 5, name: 'Eka Putri', email: 'eka@contoh.id', role: 'Waiter', status: 'Active', last: '2026-11-25' },
+        { id: 6, name: 'Fajar Nugroho', email: 'fajar@contoh.id', role: 'Waiter', status: 'Inactive', last: '2026-10-02' },
+        { id: 7, name: 'Gita Maharani', email: 'gita@contoh.id', role: 'Cashier', status: 'Active', last: '2026-11-27' },
+        { id: 8, name: 'Hadi Wijaya', email: 'hadi@contoh.id', role: 'Chef', status: 'Invited', last: '' }];
+      const ini = (n) => n.split(' ').map((w) => w[0]).join('').slice(0, 2);
+      const tone = { Active: 'ok', Invited: 'warn', Inactive: 'off' };
+      const t = DS.table('#usersTable', { data: rows, columns: [
+        { title: 'User', field: 'name', minWidth: 160, responsive: 0, formatter: (c) => { const d = c.getRow().getData(); return '<div class="tb-user"><span class="tb-ava">' + ini(d.name) + '</span><span><button type="button" class="tb-link">' + DS.esc(d.name) + '</button><small>' + DS.esc(d.email) + '</small></span></div>'; } },
+        { title: 'Role', field: 'role', minWidth: 110, responsive: 1 },
+        { title: 'Status', field: 'status', width: 120, responsive: 1, formatter: (c) => DS.pill(c.getValue(), tone[c.getValue()]) },
+        { title: 'Last seen', field: 'last', minWidth: 120, responsive: 2, formatter: (c) => c.getValue() || '<span class="tb-na">—</span>' },
+        { title: 'Actions', field: 'id', width: 120, headerSort: false, hozAlign: 'center', responsive: 0, formatter: () => '<div class="actions-cell">' + DS.actBtn('read', 'fa-eye', 'View', 'act-read') + DS.actBtn('edit', 'fa-pen', 'Edit', 'act-edit') + DS.actBtn('del', 'fa-trash', 'Delete', 'act-del') + '</div>',
+          cellClick: (e, c) => { const b = e.target.closest('[data-act]'); if (!b) return; const d = c.getRow().getData();
+            if (b.dataset.act === 'del') rsAsk('Delete ' + d.name + '?', 'There is no undo.', 'Delete', true).then((y) => y && rsOk('Deleted'));
+            else if (b.dataset.act === 'edit') DS.openModal('#userModal'); else rsPop({ icon: 'info', title: d.name, text: d.role + ' · ' + d.email }); } }] }, true);
+      if (t) t.on('rowSelectionChanged', (data) => { document.getElementById('selN').textContent = data.length; document.querySelectorAll('.tb-bulk-btn').forEach((b) => (b.disabled = !data.length)); });
+    }
+  </script>
+</body>
+</html>

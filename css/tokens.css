@@ -1,0 +1,28 @@
+/*! Navy Design System — diekstrak dari kode sumber aplikasi (Restaurant Table Booking). Jangan ubah nilai token tanpa memperbarui dokumentasi. */
+/* ===== tokens.css — warna, permukaan, teks, layout, radius, motion. Palet ditulis ulang di <html> oleh theme engine (js/ds.js) ===== */
+/* ===== tokens — palette vars are rewritten on <html> by the theme engine (default = Navy Blue) ===== */
+:root {
+  --navy-primary: #001f3f; --navy-dark: #001529; --navy-light: #003366; --navy-accent: #0074D9; --navy-hover: #002a52;
+  --navy-primary-rgb: 0, 31, 63; --navy-light-rgb: 0, 51, 102; --navy-accent-rgb: 0, 116, 217; --on-accent: #ffffff;
+  --success: #34a853; --warning: #fbbc04; --danger: #ea4335;
+  --bg-primary: #f5f5f5; --bg-secondary: #ffffff; --bg-card: #ffffff;
+  --text-primary: #333333; --text-secondary: #555555; --text-muted: #666666;
+  --border-color: #e0e0e0; --border-light: #f0f0f0; --shadow-color: rgba(0,0,0,.1); --shadow-hover: rgba(0,0,0,.15);
+  --input-bg: #ffffff; --input-border: #d0d0d0; --table-hover: #f9f9f9; --skeleton-base: #f0f0f0; --skeleton-shine: #e0e0e0;
+  --sb-w: 292px; --sb-mini: 108px; --sb-rail-w: 52px;
+  --r-panel: 4px; --r-ctrl: 3px; --r-chip: 3px; --sb-r: 4px;
+  --t-fast: .15s; --ease: cubic-bezier(.4,0,.2,1); --link: var(--navy-accent);
+}
+/* dark tokens live on body so they beat the palette vars written inline on <html>. neutral black (css-styles.md dark greys); the accent keeps the palette */
+.dark-mode body {
+  --bg-primary: #121212; --bg-secondary: #191919; --bg-card: #1e1e1e;
+  --text-primary: #eeeeee; --text-secondary: #cccccc; --text-muted: #999999;
+  --border-color: #333333; --border-light: #2a2a2a; --shadow-color: rgba(0,0,0,.4); --shadow-hover: rgba(0,0,0,.5);
+  --input-bg: #2a2a2a; --input-border: #3a3a3a; --table-hover: #262626; --skeleton-base: #2a2a2a; --skeleton-shine: #333333;
+  --navy-primary: #0a0a0a; --navy-dark: #000000; --navy-light: #262626; --navy-primary-rgb: 10, 10, 10; --navy-light-rgb: 38, 38, 38;
+  --link: color-mix(in srgb, var(--navy-accent) 65%, #fff); color-scheme: dark;
+}
+
+/* radius per Shape (salinan dari components.css agar terlihat di satu tempat) */
+html[data-shape="rounded"] { --r-panel: 14px; --r-ctrl: 10px; --r-chip: 7px; --sb-r: 10px; }
+html[data-shape="glass"] { --r-panel: 20px; --r-ctrl: 12px; --r-chip: 9px; --sb-r: 12px; }

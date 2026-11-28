@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id" data-ui="soft" data-shape="squared" data-sb="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Login — Navy Design System</title>
+  <script>(function(){var r=document.documentElement,L=null;try{L=JSON.parse(localStorage.getItem('app_look')||'null')}catch(e){}var v=(L&&L.vars)||{};Object.keys(v).forEach(function(k){if(k.indexOf('--')===0)r.style.setProperty(k,v[k])});if(L){r.setAttribute('data-ui',L.style||'soft');r.setAttribute('data-shape',L.shape||'squared')}try{if(localStorage.getItem('appThemeMode')==='dark')r.classList.add('dark-mode')}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/ds.css">
+</head>
+<body>
+  <div class="auth-body">
+    <button type="button" class="auth-toggle" data-ds="dark" aria-label="Toggle theme"><i class="fas fa-circle-half-stroke"></i></button>
+    <div class="lux">
+      <div class="lux-brand"><img src="../assets/logo.svg" alt=""><span>Restaurant Table Booking</span></div>
+
+      <section class="lux-form lux-in">
+        <form onsubmit="event.preventDefault(); rsOk('Signed in');">
+          <div class="lux-head"><h1>Welcome back</h1><p class="lux-sub">Sign in to continue to Restaurant Table Booking</p></div>
+          <div class="lux-fld"><div class="lux-lbl"><label for="authUser">Username or email</label></div>
+            <div class="lux-field"><i class="fas fa-user"></i><input id="authUser" placeholder="Enter your username or email" required autocomplete="username"></div></div>
+          <div class="lux-fld"><div class="lux-lbl"><label for="authPwd">Password</label><button type="button" class="lux-link" onclick="rsPop({icon:'info',title:'Forgot password?',text:'Please contact your administrator to reset your password.'})">Forgot password?</button></div>
+            <div class="lux-field"><i class="fas fa-lock"></i><input id="authPwd" type="password" placeholder="Enter your password" required autocomplete="current-password"><button type="button" class="lux-eye" aria-label="Show password"><i class="fas fa-eye"></i></button></div></div>
+          <label class="lux-check"><input type="checkbox" checked> Remember me</label>
+          <button type="submit" class="lux-btn auth-submit"><i class="fas fa-right-to-bracket"></i> Sign in</button>
+          <p class="lux-switch">New here? <button type="button" class="lux-link" data-ds="lux-up">Create an account</button></p>
+        </form>
+      </section>
+
+      <section class="lux-form lux-up">
+        <form onsubmit="event.preventDefault(); rsOk('Account created');">
+          <div class="lux-head"><h1>Create your account</h1><p class="lux-sub">Join Restaurant Table Booking in under a minute</p></div>
+          <div class="auth-alert" role="alert"><i class="fas fa-circle-exclamation"></i> Contoh pesan error: username sudah dipakai</div>
+          <div class="lux-fld"><div class="lux-lbl"><label for="suName">Username</label></div>
+            <div class="lux-field"><i class="fas fa-user"></i><input id="suName" placeholder="Choose a username" required minlength="3"></div></div>
+          <div class="lux-fld"><div class="lux-lbl"><label for="suEmail">Email</label></div>
+            <div class="lux-field"><i class="fas fa-envelope"></i><input id="suEmail" type="email" placeholder="name@company.com" required></div></div>
+          <div class="lux-fld"><div class="lux-lbl"><label for="suPwd">Password</label><span class="lux-note">6+ characters</span></div>
+            <div class="lux-field"><i class="fas fa-lock"></i><input id="suPwd" type="password" placeholder="Create a password" required minlength="6"><button type="button" class="lux-eye" aria-label="Show password"><i class="fas fa-eye"></i></button></div></div>
+          <button type="submit" class="lux-btn"><i class="fas fa-user-plus"></i> Create account</button>
+          <p class="lux-switch">Already have an account? <button type="button" class="lux-link" data-ds="lux-in">Sign in</button></p>
+        </form>
+      </section>
+
+      <div class="lux-ov-wrap"><div class="lux-ov">
+        <div class="lux-pane lux-pane-l"><img class="lux-logo" src="../assets/logo.svg" alt=""><h2>Welcome To Restaurant Table Booking</h2><p>Already have an account? Sign in with your username or email.</p>
+          <button type="button" class="lux-btn ghost" data-ds="lux-in">Sign In</button></div>
+        <div class="lux-pane lux-pane-r"><img class="lux-logo" src="../assets/logo.svg" alt=""><h2>Hello, Friend!</h2><p>New here? Create your account and get started in seconds.</p>
+          <button type="button" class="lux-btn ghost" data-ds="lux-up">Sign Up</button></div>
+      </div></div>
+
+      <footer class="auth-foot">
+        <div class="auth-contact"><span class="auth-contact-title"><i class="fas fa-paper-plane"></i> Hubungi kami</span>
+          <span class="auth-contact-links"><a href="#"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a><a href="#"><i class="fa-solid fa-envelope"></i> Email</a></span></div>
+        <div class="auth-copy"><i class="fas fa-shield-halved"></i> © 2026 Nama Perusahaan. All rights reserved.</div>
+      </footer>
+    </div>
+  </div>
+  <script src="../js/ds.js"></script>
+</body>
+</html>
