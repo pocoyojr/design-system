@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id" data-ui="soft" data-shape="squared" data-sb="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navy Design System</title>
+  <script>(function(){var r=document.documentElement,L=null;try{L=JSON.parse(localStorage.getItem('app_look')||'null')}catch(e){}var v=(L&&L.vars)||{};Object.keys(v).forEach(function(k){if(k.indexOf('--')===0)r.style.setProperty(k,v[k])});if(L){r.setAttribute('data-ui',L.style||'soft');r.setAttribute('data-shape',L.shape||'squared');r.setAttribute('data-sb',L.sidebar||'light')}try{if(localStorage.getItem('appThemeMode')==='dark')r.classList.add('dark-mode')}catch(e){}})();</script>
+  <!-- Font Awesome 6.5.1: salinan lokal all.min.css dengan webfont di-inline (halaman biasa cukup pakai CDN cdnjs) -->
+  <link rel="stylesheet" href="vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="vendor/tabulator.min.css">
+  <link rel="stylesheet" href="css/ds.css">
+  <style>
+    /* gaya khusus halaman showcase (bukan bagian design system) */
+    .main-content { scroll-behavior: smooth; }
+    .ds-sec { scroll-margin-top: 16px; }
+    .ds-sec + .ds-sec { margin-top: 20px; }
+    .ds-sec > .sec-h { margin-bottom: 4px; }
+    .ds-sec > .sec-note { margin-bottom: 16px; max-width: 760px; line-height: 1.55; }
+    .ds-sub { margin: 22px 0 10px; font-size: 14px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+    .ds-sub i { color: var(--navy-accent); }
+    .demo { padding: 18px; border: 1px dashed var(--border-color); border-radius: var(--r-ctrl); background: var(--bg-primary); min-width: 0; }
+    .demo.plain { background: transparent; }
+    .demo-bar { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 900px) { .g2, .g3 { grid-template-columns: 1fr; } }
+    .sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+    .sw { border: 1px solid var(--border-color); border-radius: var(--r-ctrl); overflow: hidden; background: var(--bg-card); }
+    .sw-c { height: 64px; border-bottom: 1px solid var(--border-color); }
+    .sw-m { padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--text-muted); }
+    .sw-m b { font: 600 12.5px ui-monospace, Menlo, Consolas, monospace; color: var(--text-primary); }
+    .ref { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .ref :is(th, td) { padding: 9px 12px; border-bottom: 1px solid var(--border-color); text-align: left; vertical-align: top; }
+    .ref th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); background: var(--soft-head, var(--bg-card)); }
+    .ref td code { white-space: nowrap; }
+    .scroll { overflow-x: auto; }
+    .rad-box { height: 72px; display: flex; align-items: flex-end; padding: 8px; font-size: 12px; font-weight: 600; color: var(--navy-accent); background: rgba(var(--navy-accent-rgb), .1); border: 1.5px solid var(--navy-accent); }
+    .sh-box { height: 84px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; font-size: 12px; color: var(--text-secondary); background: var(--bg-card); border-radius: var(--r-panel); }
+    .sp-bar { height: 14px; background: var(--navy-accent); border-radius: 2px; }
+    .ico-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .ico-grid span { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-size: 12px; color: var(--text-secondary); background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--r-ctrl); overflow: hidden; }
+    .ico-grid i { width: 18px; text-align: center; color: var(--navy-accent); font-size: 15px; }
+    .frame-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .frame-wrap { display: flex; justify-content: center; padding: 12px; background: var(--bg-primary); border: 1px dashed var(--border-color); border-radius: var(--r-ctrl); overflow-x: auto; }
+    .frame-wrap iframe { width: 100%; height: 680px; border: 1px solid var(--border-color); border-radius: var(--r-ctrl); background: var(--bg-card); transition: width .25s; }
+    .hero-ds { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+    .hero-ds h2 { font-size: 28px; line-height: 1.15; color: var(--text-primary); }
+    .hero-ds p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--text-secondary); max-width: 620px; }
+    @media (max-width: 900px) { .hero-ds { grid-template-columns: 1fr; } }
+    .header .head-btns .chip-btn { height: 38px; }
+    @media (max-width: 768px) { .frame-wrap iframe { height: 600px; } }
+  </style>
+</head>
+<body>
+<div class="app-container">
+
+  <!-- ================= SIDEBAR (komponen asli) ================= -->
+  <aside class="sidebar" aria-label="Navigasi showcase" data-ds-keep-open>
+    <div class="sb-rail">
+      <a class="sb-rail-logo" href="#intro" aria-label="Pengantar"><img class="sb-logo" id="logoImg" alt=""></a>
+      <ul class="sb-rail-list">
+        <li><button type="button" aria-label="Warna" data-go="colors"><i class="fas fa-droplet"></i></button></li>
+        <li><button type="button" aria-label="Komponen" data-go="buttons"><i class="fas fa-cubes"></i></button></li>
+        <li><button type="button" aria-label="Tabel" data-go="tables"><i class="fas fa-table"></i></button></li>
+        <li><button type="button" aria-label="Template" data-go="shell"><i class="fas fa-window-maximize"></i></button></li>
+      </ul>
+      <ul class="sb-rail-list sb-rail-foot">
+        <li><button type="button" id="sbMode" role="switch" aria-checked="false" aria-label="Dark mode"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button></li>
+        <li><div class="tool-wrap"><button type="button" class="tool-btn" aria-label="Theme"><i class="fas fa-palette"></i></button><div class="tool-menu theme-menu" data-ds-theme-menu></div></div></li>
+      </ul>
+    </div>
+    <div class="sb-panel">
+      <div class="sb-brand"><strong class="sb-name">Navy Design System</strong>
+        <button type="button" class="sb-icon-btn" data-ds="sb-collapse" aria-label="Collapse sidebar"><i class="fas fa-table-columns"></i><i class="fas fa-xmark sb-x"></i></button></div>
+      <div class="sb-search"><label class="sb-find"><i class="fas fa-magnifying-glass"></i><input type="search" placeholder="Cari bagian" aria-label="Cari bagian"><kbd>/</kbd></label></div>
+      <div class="sb-scroll" data-ds-nav="manual">
+        <div class="sb-sec"><div class="sb-head">Mulai</div><ul class="sidebar-menu">
+          <li><button type="button" data-go="intro"><i class="fas fa-book-open"></i><span>Pengantar &amp; CDN</span></button></li>
+        </ul></div>
+        <div class="sb-sec"><div class="sb-head">Fondasi</div><ul class="sidebar-menu">
+          <li><button type="button" data-go="colors"><i class="fas fa-droplet"></i><span>Warna &amp; token</span></button></li>
+          <li><button type="button" data-go="palettes"><i class="fas fa-swatchbook"></i><span>40 Palet</span></button></li>
+          <li><button type="button" data-go="looks"><i class="fas fa-wand-magic-sparkles"></i><span>Style · Shape · Sidebar</span></button></li>
+          <li><button type="button" data-go="type"><i class="fas fa-font"></i><span>Tipografi</span></button></li>
+          <li><button type="button" data-go="radius"><i class="fas fa-vector-square"></i><span>Radius &amp; bayangan</span></button></li>
+          <li><button type="button" data-go="spacing"><i class="fas fa-ruler-combined"></i><span>Spasi, layout, motion</span></button></li>
+          <li><button type="button" data-go="icons"><i class="fas fa-icons"></i><span>Ikon</span></button></li>
+        </ul></div>
+        <div class="sb-sec"><div class="sb-head">Komponen</div><ul class="sidebar-menu">
+          <li><button type="button" data-go="buttons"><i class="fas fa-hand-pointer"></i><span>Tombol</span></button></li>
+          <li><button type="button" data-go="forms"><i class="fas fa-pen-to-square"></i><span>Form &amp; input</span></button></li>
+          <li><button type="button" data-go="badges"><i class="fas fa-tag"></i><span>Pill, badge, chip</span></button></li>
+          <li><button type="button" data-go="cards"><i class="fas fa-square"></i><span>Kartu &amp; panel</span></button></li>
+          <li><button type="button" data-go="kpis"><i class="fas fa-chart-simple"></i><span>KPI &amp; statistik</span></button></li>
+          <li><button type="button" data-go="tabs"><i class="fas fa-folder"></i><span>Tab &amp; navigasi</span></button></li>
+          <li><button type="button" data-go="tables"><i class="fas fa-table"></i><span>Tabel (Tabulator)</span></button></li>
+          <li><button type="button" data-go="menus"><i class="fas fa-bars-staggered"></i><span>Menu dropdown</span></button></li>
+          <li><button type="button" data-go="modals"><i class="fas fa-window-restore"></i><span>Modal</span></button></li>
+          <li><button type="button" data-go="popups"><i class="fas fa-comment-dots"></i><span>Dialog &amp; toast</span></button></li>
+          <li><button type="button" data-go="feedback"><i class="fas fa-spinner"></i><span>Loading &amp; state</span></button></li>
+        </ul></div>
+        <div class="sb-sec"><div class="sb-head">Pola halaman</div><ul class="sidebar-menu">
+          <li><button type="button" data-go="shell"><i class="fas fa-window-maximize"></i><span>App shell &amp; phone</span></button></li>
+          <li><button type="button" data-go="header"><i class="fas fa-heading"></i><span>Page header</span></button></li>
+          <li><button type="button" data-go="v360"><i class="fas fa-id-card"></i><span>360° View</span></button></li>
+          <li><button type="button" data-go="dashboard"><i class="fas fa-gauge-high"></i><span>Dashboard</span></button></li>
+          <li><button type="button" data-go="settings"><i class="fas fa-gear"></i><span>Settings</span></button></li>
+          <li><button type="button" data-go="login"><i class="fas fa-right-to-bracket"></i><span>Login</span></button></li>
+          <li><button type="button" data-go="domain"><i class="fas fa-utensils"></i><span>Modul restoran</span></button></li>
+        </ul></div>
+        <small class="sb-nohit" hidden><i class="fas fa-magnifying-glass"></i> Tidak ada bagian “<span></span>”</small>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+
+  <main class="main-content" id="main">
+    <!-- ================= PAGE HEADER ================= -->
+    <div class="header">
+      <div class="head-title"><span class="head-ico"><i class="fas fa-swatchbook"></i></span>
+        <div class="head-txt"><h1>Navy Design System</h1>
+          <nav class="head-crumbs" aria-label="Breadcrumb"><button type="button" data-go="intro"><i class="fas fa-house"></i> Showcase</button><i class="fas fa-chevron-right crumb-sep"></i><span class="crumb-now" id="crumbNow">Pengantar</span></nav></div></div>
+      <div class="head-actions">
+        <div class="head-filters"></div>
+        <div class="hdr-sheet"><div class="hdr-sheet-page"><div class="head-btns">
+          <button type="button" class="chip-btn" data-ds-look="style:soft"><i class="fas fa-feather"></i> Soft</button>
+          <button type="button" class="chip-btn" data-ds-look="style:classic"><i class="fas fa-building-columns"></i> Classic</button>
+        </div></div>
+          <div class="hdr-sheet-app">
+            <div class="tool-wrap"><button type="button" class="tool-btn" data-ds="dark" aria-label="Dark mode"><i class="fas fa-circle-half-stroke"></i><span class="hdr-tool-lbl">Dark mode</span></button></div>
+            <div class="tool-wrap"><button type="button" class="tool-btn" data-ds="sb-open" aria-label="Sections"><i class="fas fa-list"></i><span class="hdr-tool-lbl">Sections</span></button></div>
+          </div></div>
+        <div class="header-right">
+          <div class="tool-wrap ds-desk"><button type="button" class="tool-btn" aria-label="Theme" title="Theme"><i class="fas fa-palette"></i></button><div class="tool-menu theme-menu" data-ds-theme-menu></div></div>
+          <div class="tool-wrap ds-desk"><button type="button" class="tool-btn" data-ds="dark" aria-label="Dark mode" title="Dark mode"><i class="fas fa-circle-half-stroke"></i></button></div>
+          <div class="tool-wrap ds-phone"><button type="button" class="tool-btn" data-ds="sb-open" aria-label="Sections"><i class="fas fa-bars"></i></button></div>
+        </div>
+        <button type="button" class="hdr-more-btn" aria-label="More" aria-expanded="false"><i class="fas fa-ellipsis-vertical"></i></button>
+      </div>
+    </div>
+
+    <!-- ================= PENGANTAR ================= -->
+    <section class="data-section ds-sec" id="intro">
+      <div class="hero-ds">
+        <div>
+          <span class="ui-badge"><i class="fas fa-code-branch"></i> v1.0 · diekstrak dari kode sumber</span>
+          <h2 style="margin-top:12px">Satu sistem untuk semua mockup HTML</h2>
+          <p>Token, komponen, dan perilaku dari aplikasi <b>Restaurant Table Booking</b>, dipisah menjadi CSS + JS biasa tanpa React. Ganti palet, mode gelap, style, shape, dan warna sidebar dari ikon palet di kanan atas: semua contoh di halaman ini ikut berubah.</p>
+          <div class="row" style="margin-top:16px"><button type="button" class="btn btn-primary" data-go="buttons"><i class="fas fa-cubes"></i> Lihat komponen</button><button type="button" class="btn btn-secondary" data-go="shell"><i class="fas fa-window-maximize"></i> Template halaman</button></div>
+        </div>
+        <ul class="ab-stats" style="flex-wrap:wrap">
+          <li><strong>40</strong><span>Palet</span></li><li><strong>3</strong><span>Shape</span></li><li><strong>2</strong><span>Style</span></li><li><strong>3</strong><span>Sidebar</span></li><li><strong>7</strong><span>CDN</span></li>
+        </ul>
+      </div>
+
+      <h4 class="ds-sub"><i class="fas fa-rocket"></i> Mulai cepat</h4>
+      <div class="ds-code"><button type="button" class="chip-btn ds-copy" data-copy-next><i class="fas fa-copy"></i> Copy</button><pre id="quickStart"></pre></div>
+
+      <h4 class="ds-sub"><i class="fas fa-cloud"></i> CDN yang dipakai kode sumber</h4>
+      <div class="about-table-wrapper"><table class="about-roles-table left">
+        <thead><tr><th>Library</th><th>Versi</th><th>URL</th><th>Dimuat</th><th>Wajib untuk mockup?</th></tr></thead>
+        <tbody>
+          <tr><td>Font Awesome (Free)</td><td>6.5.1</td><td><code>https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css</code></td><td>&lt;head&gt;</td><td><span class="tb-pill ok"><i></i>Ya</span></td></tr>
+          <tr><td>Tabulator (CSS + JS)</td><td>6.3.1</td><td><code>https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/css/tabulator.min.css</code><br><code>https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/js/tabulator.min.js</code></td><td>&lt;head&gt;</td><td><span class="tb-pill"><i></i>Jika ada tabel</span></td></tr>
+          <tr><td>Google Fonts · Montserrat</td><td>400–800</td><td><code>https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap</code></td><td>Halaman login</td><td><span class="tb-pill"><i></i>Login saja</span></td></tr>
+          <tr><td>Chart.js</td><td>4.4.0</td><td><code>https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js</code></td><td>Saat dipakai (dashboard)</td><td><span class="tb-pill"><i></i>Jika ada grafik</span></td></tr>
+          <tr><td>React + ReactDOM</td><td>18.3.1</td><td><code>https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js</code><br><code>https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js</code></td><td>&lt;head&gt;</td><td><span class="tb-pill off"><i></i>Tidak (diganti ds.js)</span></td></tr>
+          <tr><td>Babel Standalone</td><td>7.26.4</td><td><code>https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js</code></td><td>Saat cache JSX kosong</td><td><span class="tb-pill off"><i></i>Tidak</span></td></tr>
+          <tr><td>jsPDF + AutoTable</td><td>2.5.2 · 3.8.4</td><td><code>https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js</code><br><code>https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js</code></td><td>Saat ekspor PDF</td><td><span class="tb-pill off"><i></i>Tidak</span></td></tr>
+          <tr><td>Google Website Translator</td><td>—</td><td><code>https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit</code></td><td>Saat ganti bahasa</td><td><span class="tb-pill off"><i></i>Tidak</span></td></tr>
+        </tbody></table></div>
+
+      <h4 class="ds-sub"><i class="fas fa-folder-tree"></i> Isi paket</h4>
+      <div class="scroll"><table class="ref">
+        <thead><tr><th>File</th><th>Isi</th></tr></thead>
+        <tbody>
+          <tr><td><code>css/ds.css</code></td><td>Bundle semua modul di bawah. Cukup satu &lt;link&gt;.</td></tr>
+          <tr><td><code>css/tokens.css</code></td><td>Variabel warna, permukaan, teks, layout, radius, motion + dark mode.</td></tr>
+          <tr><td><code>css/base.css</code></td><td>Reset, font sistem, link, code, helper <code>.sr</code>.</td></tr>
+          <tr><td><code>css/components.css</code></td><td>Shell, sidebar, header, tools, phone shell, kartu, KPI, tombol, form, modal, tabel, settings, login, feedback, style Soft, shape, rsPop, 360° View.</td></tr>
+          <tr><td><code>css/dashboard.css</code></td><td>Dashboard 3 kolom (<code>dr-*</code>).</td></tr>
+          <tr><td><code>css/restaurant.css</code></td><td>Modul domain: floor plan, reservasi, order, POS, Kitchen Display, bill.</td></tr>
+          <tr><td><code>css/static.css</code></td><td>Adaptor mockup statis (pengganti logika React).</td></tr>
+          <tr><td><code>js/ds.js</code></td><td>Theme engine 40 palet, rsPop, dan perilaku semua komponen via atribut <code>data-ds-*</code>.</td></tr>
+          <tr><td><code>js/ds-boot.js</code></td><td>Snippet &lt;head&gt; anti-kedip tema.</td></tr>
+          <tr><td><code>templates/</code></td><td><code>app-shell.html</code> (halaman daftar lengkap) dan <code>login.html</code>.</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <!-- ================= WARNA ================= -->
+    <section class="data-section ds-sec" id="colors">
+      <h2 class="sec-h"><i class="fas fa-droplet" style="color:var(--navy-accent)"></i> Warna &amp; token</h2>
+      <p class="sec-note">Semua warna lewat variabel CSS. Nilai di kartu dibaca langsung dari halaman, jadi berubah saat Anda ganti palet atau mode gelap. Grup <b>Brand</b> ditulis ulang oleh theme engine; grup lain ikut mode terang/gelap.</p>
+      <div id="swatches"></div>
+      <h4 class="ds-sub"><i class="fas fa-circle-half-stroke"></i> Nilai terang vs gelap</h4>
+      <div class="scroll"><table class="ref">
+        <thead><tr><th>Token</th><th>Terang</th><th>Gelap (<code>.dark-mode body</code>)</th><th>Dipakai untuk</th></tr></thead>
+        <tbody>
+          <tr><td><code>--bg-primary</code></td><td>#f5f5f5</td><td>#121212</td><td>Kanvas halaman</td></tr>
+          <tr><td><code>--bg-secondary</code></td><td>#ffffff</td><td>#191919</td><td>Sidebar, panel samping</td></tr>
+          <tr><td><code>--bg-card</code></td><td>#ffffff</td><td>#1e1e1e</td><td>Kartu, modal, menu</td></tr>
+          <tr><td><code>--text-primary</code></td><td>#333333</td><td>#eeeeee</td><td>Judul, isi</td></tr>
+          <tr><td><code>--text-secondary</code></td><td>#555555</td><td>#cccccc</td><td>Label, teks tombol sekunder</td></tr>
+          <tr><td><code>--text-muted</code></td><td>#666666</td><td>#999999</td><td>Keterangan, ikon pasif</td></tr>
+          <tr><td><code>--border-color</code> / <code>--border-light</code></td><td>#e0e0e0 / #f0f0f0</td><td>#333333 / #2a2a2a</td><td>Garis, pemisah baris</td></tr>
+          <tr><td><code>--input-bg</code> / <code>--input-border</code></td><td>#ffffff / #d0d0d0</td><td>#2a2a2a / #3a3a3a</td><td>Field form</td></tr>
+          <tr><td><code>--shadow-color</code> / <code>--shadow-hover</code></td><td>rgba(0,0,0,.1) / .15</td><td>rgba(0,0,0,.4) / .5</td><td>Bayangan</td></tr>
+          <tr><td><code>--navy-primary</code> / <code>--navy-light</code></td><td>dari palet</td><td>#0a0a0a / #262626</td><td>Header modal, kepala tabel Classic</td></tr>
+          <tr><td><code>--navy-accent</code></td><td>dari palet</td><td>tetap dari palet</td><td>Tombol utama, fokus, aktif</td></tr>
+          <tr><td><code>--link</code></td><td>= accent</td><td>accent 65% + putih</td><td>Tautan</td></tr>
+          <tr><td><code>--success</code> · <code>--warning</code> · <code>--danger</code></td><td colspan="2">#34a853 · #fbbc04 · #ea4335 (sama di kedua mode)</td><td>Status</td></tr>
+        </tbody></table></div>
+      <h4 class="ds-sub"><i class="fas fa-flask"></i> Resep warna turunan</h4>
+      <p class="sec-note">Sistem tidak punya skala 50–900. Nuansa dibuat dari token dengan <code>rgba(var(--navy-accent-rgb), α)</code> dan <code>color-mix()</code>:</p>
+      <div class="scroll"><table class="ref"><thead><tr><th>Pola</th><th>Contoh</th><th>Untuk</th></tr></thead><tbody>
+        <tr><td><code>rgba(var(--navy-accent-rgb), .06–.14)</code></td><td><span class="ui-badge">hover · aktif · ikon</span></td><td>Hover baris/tombol (.05–.09), latar aktif (.1–.13), kotak ikon (.12–.14)</td></tr>
+        <tr><td><code>color-mix(in srgb, var(--navy-accent) 4%, var(--bg-secondary))</code></td><td><span class="dr-chip" style="background:color-mix(in srgb,var(--navy-accent) 4%,var(--bg-secondary))">wash 4%</span></td><td>Latar halaman Soft, segmented, preview modal</td></tr>
+        <tr><td><code>color-mix(in srgb, var(--success) 14%, transparent)</code></td><td><span class="tb-pill ok"><i></i>Paid</span></td><td>Latar pill status; teks = warna 55–75% + text-primary</td></tr>
+        <tr><td><code>0 0 0 3px rgba(var(--navy-accent-rgb), .15)</code></td><td><input class="rs-pop-input" style="max-width:180px;border-color:var(--navy-accent);box-shadow:0 0 0 3px rgba(var(--navy-accent-rgb),.15)" value="Focus ring" aria-label="contoh"></td><td>Cincin fokus semua input</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <!-- ================= PALET ================= -->
+    <section class="data-section ds-sec" id="palettes">
+      <h2 class="sec-h"><i class="fas fa-swatchbook" style="color:var(--navy-accent)"></i> 40 Palet</h2>
+      <p class="sec-note">Persis dari registry <code>UI_THEMES</code>. Tiap palet mengisi <code>--navy-primary</code>, <code>--navy-light</code> (secondary), <code>--navy-accent</code>, <code>--on-accent</code> (+ versi RGB). Klik untuk menerapkan; <code>DS.setLook({ themeId: 'UIv31' })</code> melakukan hal yang sama.</p>
+      <div class="ui-pal-bar"><div class="row" id="palSecs"></div><div class="hf-field"><i class="fas fa-magnifying-glass"></i><input type="search" id="palQ" placeholder="Cari palet…" aria-label="Cari palet"></div></div>
+      <div class="ui-pal-grid" id="palGrid"></div>
+    </section>
+
+    <!-- ================= STYLE SHAPE SIDEBAR ================= -->
+    <section class="data-section ds-sec" id="looks">
+      <h2 class="sec-h"><i class="fas fa-wand-magic-sparkles" style="color:var(--navy-accent)"></i> Style · Shape · Sidebar</h2>
+      <p class="sec-note">Tiga atribut di <code>&lt;html&gt;</code> mengubah tampilan seluruh aplikasi tanpa mengganti markup. Bawaan: <code>data-ui="soft"</code>, <code>data-shape="squared"</code>, <code>data-sb="light"</code>.</p>
+      <h4 class="ds-sub"><i class="fas fa-feather"></i> Style — <code>data-ui</code></h4>
+      <div class="ui-choice-grid">
+        <button type="button" class="ui-choice" data-ds-look="style:classic"><span class="ui-tick"><i class="fas fa-check"></i></span><span class="ui-thumb ui-thumb-classic"><i></i><b></b><em></em></span><span><strong><i class="fas fa-building-columns"></i> Classic</strong><small>Kepala gelap dan sidebar warna solid</small></span></button>
+        <button type="button" class="ui-choice" data-ds-look="style:soft"><span class="ui-tick"><i class="fas fa-check"></i></span><span class="ui-thumb ui-thumb-soft"><i></i><b></b><em></em></span><span><strong><i class="fas fa-feather"></i> Soft</strong><small>Tint sidebar di mana-mana, panel garis tipis</small></span></button>
+      </div>
+      <h4 class="ds-sub"><i class="fas fa-vector-square"></i> Shape — <code>data-shape</code></h4>
+      <div class="ui-choice-grid">
+        <button type="button" class="ui-choice" data-ds-look="shape:squared"><span class="ui-tick"><i class="fas fa-check"></i></span><span class="ui-thumb ui-thumb-shape ui-thumb-squared"><i></i><b></b><em></em></span><span><strong><i class="fas fa-square"></i> Squared</strong><small>Sudut rapat 4px</small></span></button>
+        <button type="button" class="ui-choice" data-ds-look="shape:rounded"><span class="ui-tick"><i class="fas fa-check"></i></span><span class="ui-thumb ui-thumb-shape ui-thumb-rounded"><i></i><b></b><em></em></span><span><strong><i class="fas fa-circle"></i> Rounded</strong><small>Sudut lembut 10–14px</small></span></button>
+        <button type="button" class="ui-choice" data-ds-look="shape:glass"><span class="ui-tick"><i class="fas fa-check"></i></span><span class="ui-thumb ui-thumb-glass"><i></i><b></b><em></em></span><span><strong><i class="fas fa-droplet"></i> Glass</strong><small>Panel buram di atas latar ber-tint</small></span></button>
+      </div>
+      <h4 class="ds-sub"><i class="fas fa-table-columns"></i> Sidebar — <code>data-sb</code></h4>
+      <div class="ui-choice-grid">
+        <button type="button" class="ui-choice" data-ds-look="sidebar:navy"><span class="ui-tick"><i class="fas fa-check"></i></span><span class="ui-thumb ui-thumb-sb ui-thumb-sb-navy"><i></i><b></b><em></em></span><span><strong><i class="fas fa-moon"></i> Navy</strong><small>Navy gelap apa pun paletnya</small></span></button>
+        <button type="button" class="ui-choice" data-ds-look="sidebar:theme"><span class="ui-tick"><i class="fas fa-check"></i></span><span class="ui-thumb ui-thumb-sb ui-thumb-sb-theme"><i></i><b></b><em></em></span><span><strong><i class="fas fa-palette"></i> Theme</strong><small>Warna primary palet</small></span></button>
+        <button type="button" class="ui-choice" data-ds-look="sidebar:light"><span class="ui-tick"><i class="fas fa-check"></i></span><span class="ui-thumb ui-thumb-sb ui-thumb-sb-light"><i></i><b></b><em></em></span><span><strong><i class="fas fa-sun"></i> Light</strong><small>Panel terang yang mengikuti halaman</small></span></button>
+      </div>
+    </section>
+
+    <!-- ================= TIPOGRAFI ================= -->
+    <section class="data-section ds-sec" id="type">
+      <h2 class="sec-h"><i class="fas fa-font" style="color:var(--navy-accent)"></i> Tipografi</h2>
+      <p class="sec-note">Font sistem: <code>-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif</code>. Halaman login memakai <b>Montserrat</b>. Input selalu 16px di phone (cegah zoom iOS). Angka uang memakai <code>font-variant-numeric: tabular-nums</code>.</p>
+      <div class="scroll"><table class="ref">
+        <thead><tr><th>Ukuran / berat</th><th>Contoh</th><th>Dipakai di</th></tr></thead>
+        <tbody>
+          <tr><td>30px / 800, −.5px</td><td><span style="font:800 30px/1.2 Montserrat,sans-serif;letter-spacing:-.5px">Welcome back</span></td><td><code>.lux-form h1</code> (login)</td></tr>
+          <tr><td>clamp(24–32px) / 700</td><td><span style="font-size:28px;font-weight:700">Rp 12.480.000</span></td><td><code>.small-box h3</code></td></tr>
+          <tr><td>20px / 700</td><td><span style="font-size:20px;font-weight:700">Users</span></td><td><code>.head-txt h1</code>, <code>.acct-hero h2</code></td></tr>
+          <tr><td>19px / 700</td><td><span style="font-size:19px;font-weight:700">Table 4 · Order #1042</span></td><td><code>.v360-id h3</code>, <code>.ab-id h2</code></td></tr>
+          <tr><td>18px / 600–700</td><td><span style="font-size:18px;font-weight:600">Add User</span></td><td><code>.modal-header h3</code>, <code>.rs-pop-title</code>, <code>.sec-h</code></td></tr>
+          <tr><td>16px / 600</td><td><span style="font-size:16px;font-weight:600">Recent Orders</span></td><td><code>.lte-card-title</code></td></tr>
+          <tr><td>15px / 700</td><td><span style="font-size:15px;font-weight:700">Next 7 Days</span></td><td><code>.dr-head h3</code>, <code>.ui-panel-head h3</code>, <code>.sb-name</code></td></tr>
+          <tr><td>14px / 400–600</td><td><span style="font-size:14px">Teks isi, tombol, item menu</span></td><td><code>.btn</code>, sidebar, form</td></tr>
+          <tr><td>13.5px / 600</td><td><span style="font-size:13.5px;font-weight:600;color:var(--text-secondary)">Label form</span></td><td><code>.form-group &gt; label</code>, <code>.head-btn</code></td></tr>
+          <tr><td>13px</td><td><span style="font-size:13px">Sel tabel Tabulator</span></td><td><code>.tabulator</code>, keterangan</td></tr>
+          <tr><td>12.5px</td><td><span style="font-size:12.5px;color:var(--text-muted)">Breadcrumb, hint, counter</span></td><td><code>.head-crumbs</code>, <code>small</code></td></tr>
+          <tr><td>12px / 700</td><td><span class="tb-pill"><i></i>Pill</span></td><td><code>.tb-pill</code>, badge</td></tr>
+          <tr><td>11–11.5px / 600–700, uppercase .06em</td><td><span style="font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)">Section head</span></td><td><code>.sb-head</code>, <code>.pv-label</code>, <code>.v360-kpi small</code></td></tr>
+        </tbody></table></div>
+    </section>
+
+    <!-- ================= RADIUS & SHADOW ================= -->
+    <section class="data-section ds-sec" id="radius">
+      <h2 class="sec-h"><i class="fas fa-vector-square" style="color:var(--navy-accent)"></i> Radius &amp; bayangan</h2>
+      <p class="sec-note">Empat token radius; nilainya diganti oleh <code>data-shape</code>. Ganti shape di atas atau di menu Theme, kotak di bawah ikut berubah.</p>
+      <div class="scroll"><table class="ref"><thead><tr><th>Token</th><th>Squared</th><th>Rounded</th><th>Glass</th><th>Untuk</th></tr></thead><tbody>
+        <tr><td><code>--r-panel</code></td><td>4px</td><td>14px</td><td>20px</td><td>Kartu, panel, modal, tabel</td></tr>
+        <tr><td><code>--r-ctrl</code></td><td>3px</td><td>10px</td><td>12px</td><td>Tombol, input, menu item</td></tr>
+        <tr><td><code>--r-chip</code></td><td>3px</td><td>7px</td><td>9px</td><td>Pill, badge, chip</td></tr>
+        <tr><td><code>--sb-r</code></td><td>4px</td><td>10px</td><td>12px</td><td>Item sidebar</td></tr>
+      </tbody></table></div>
+      <div class="g3" style="margin-top:14px"><div class="rad-box" style="border-radius:var(--r-panel)">--r-panel</div><div class="rad-box" style="border-radius:var(--r-ctrl)">--r-ctrl</div><div class="rad-box" style="border-radius:var(--r-chip)">--r-chip</div></div>
+      <h4 class="ds-sub"><i class="fas fa-clone"></i> Bayangan (elevasi)</h4>
+      <div class="sw-grid">
+        <div class="sh-box" style="box-shadow:0 1px 3px var(--shadow-color)">0 1px 3px<br>Soft · panel</div>
+        <div class="sh-box" style="box-shadow:0 2px 4px var(--shadow-color)">0 2px 4px<br>Classic · kartu</div>
+        <div class="sh-box" style="box-shadow:0 2px 6px var(--shadow-color)">0 2px 6px<br>lte-card</div>
+        <div class="sh-box" style="box-shadow:0 4px 24px var(--shadow-hover)">0 4px 24px<br>modal</div>
+        <div class="sh-box" style="box-shadow:0 12px 34px var(--shadow-hover)">0 12px 34px<br>tool-menu</div>
+        <div class="sh-box" style="box-shadow:0 18px 48px rgba(0,0,0,.22)">0 18px 48px<br>rsPop</div>
+      </div>
+    </section>
+
+    <!-- ================= SPACING / LAYOUT / MOTION ================= -->
+    <section class="data-section ds-sec" id="spacing">
+      <h2 class="sec-h"><i class="fas fa-ruler-combined" style="color:var(--navy-accent)"></i> Spasi, layout, motion</h2>
+      <p class="sec-note">Tidak ada token spasi; nilai di bawah adalah yang dipakai berulang di kode sumber. Tinggi kontrol header 38px, target sentuh phone 44px.</p>
+      <div class="g2">
+        <div class="stack" id="spaceScale"></div>
+        <div class="scroll"><table class="ref"><thead><tr><th>Ukuran layout</th><th>Nilai</th></tr></thead><tbody>
+          <tr><td>Sidebar penuh <code>--sb-w</code></td><td>292px</td></tr><tr><td>Sidebar terlipat <code>--sb-mini</code></td><td>108px</td></tr>
+          <tr><td>Rail ikon <code>--sb-rail-w</code></td><td>52px (58px phone)</td></tr><tr><td>Drawer phone</td><td>min(330px, 90vw)</td></tr>
+          <tr><td>Padding konten</td><td>20px (phone 0 12px)</td></tr><tr><td>Gap antar kartu</td><td>20px (grid KPI 20px, info-box 16px)</td></tr>
+          <tr><td>Kontrol header / filter</td><td>38px</td></tr><tr><td>Tombol <code>.btn</code></td><td>min-height 40px</td></tr>
+          <tr><td>Bottom nav phone</td><td>64px, bubble 52px</td></tr><tr><td>Modal default</td><td>max 640px · form 90vw · sm 460 · md 680 · split md 900</td></tr>
+        </tbody></table></div>
+      </div>
+      <h4 class="ds-sub"><i class="fas fa-display"></i> Breakpoint</h4>
+      <div class="scroll"><table class="ref"><thead><tr><th>Lebar</th><th>Yang berubah</th></tr></thead><tbody>
+        <tr><td>≤ 1200px</td><td>Grid KPI &amp; info-box 4 → 2 kolom, lte-grid-2 → 1 kolom</td></tr>
+        <tr><td>≤ 1100px</td><td>Pencarian global header disembunyikan; UI studio 1 kolom; dashboard 2 kolom</td></tr>
+        <tr><td>≤ 991px</td><td>360° View jadi sheet layar penuh</td></tr>
+        <tr><td>≤ 900px</td><td>Modal split jadi tab Form/Preview layar penuh; settings nav horizontal; form-grid 1 kolom</td></tr>
+        <tr><td>≤ 768px</td><td>Phone shell: sidebar jadi drawer, header jadi app bar 56px + sheet ⋮, tombol utama jadi FAB, filter jadi kartu, bottom nav muncul, baris tabel jadi kartu</td></tr>
+        <tr><td>≤ 600px</td><td>rsPop jadi bottom sheet, toast selebar layar</td></tr>
+        <tr><td>≤ 576px</td><td>KPI lebih padat</td></tr>
+        <tr><td>@container ≥ 700 / 980px</td><td><code>.form-grid</code> di dalam modal: 3 / 4 kolom</td></tr>
+      </tbody></table></div>
+      <h4 class="ds-sub"><i class="fas fa-person-running"></i> Motion &amp; lapisan</h4>
+      <div class="g2">
+        <div class="scroll"><table class="ref"><thead><tr><th>Motion</th><th>Nilai</th></tr></thead><tbody>
+          <tr><td><code>--t-fast</code></td><td>.15s</td></tr><tr><td><code>--ease</code></td><td>cubic-bezier(.4,0,.2,1)</td></tr>
+          <tr><td>Hover warna</td><td>.15–.2s</td></tr><tr><td>Sidebar lipat / drawer</td><td>.25s / .28s</td></tr>
+          <tr><td>Login slide</td><td>.65s cubic-bezier(.7,0,.3,1)</td></tr>
+          <tr><td>Keyframes</td><td>pageIn, menuIn, modalRise, fadeIn, mbnPop, skel, barSlide, rsPopRise, rsToastIn</td></tr>
+          <tr><td>Reduced motion</td><td>Semua animasi ≈ 0 kecuali bar loading</td></tr>
+        </tbody></table></div>
+        <div class="scroll"><table class="ref"><thead><tr><th>z-index</th><th>Lapisan</th></tr></thead><tbody>
+          <tr><td>900–960</td><td>Header tools, sidebar, FAB</td></tr><tr><td>999–1003</td><td>Overlay sidebar, modal, bottom nav, drawer</td></tr>
+          <tr><td>1100+</td><td>Tooltip sidebar, stack 360° (1100 + 2n)</td></tr><tr><td>1200 / 1300</td><td>Tool menu / modal di atas 360</td></tr>
+          <tr><td>1500</td><td>Daftar dropdown cari</td></tr><tr><td>10001</td><td>Top loadbar</td></tr>
+          <tr><td>12000 / 12500</td><td>rsPop / toast</td></tr><tr><td>20000</td><td>Overlay proses tulis</td></tr>
+        </tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ================= IKON ================= -->
+    <section class="data-section ds-sec" id="icons">
+      <h2 class="sec-h"><i class="fas fa-icons" style="color:var(--navy-accent)"></i> Ikon</h2>
+      <p class="sec-note">Font Awesome Free 6.5.1, gaya <code>fas</code> (solid) dan <code>fa-brands</code>. Ikon yang sering dipakai di kode sumber:</p>
+      <div class="ico-grid" id="icoGrid"></div>
+    </section>
+
+    <!-- ================= TOMBOL ================= -->
+    <section class="data-section ds-sec" id="buttons">
+      <h2 class="sec-h"><i class="fas fa-hand-pointer" style="color:var(--navy-accent)"></i> Tombol</h2>
+      <p class="sec-note"><code>.btn</code> + varian untuk aksi di form dan dialog. <code>.head-btn</code> untuk tombol halaman di header (ikon + tooltip, yang primary tetap berlabel). <code>.tool-btn</code> untuk alat header 38px. <code>.act</code> untuk aksi baris tabel.</p>
+      <h4 class="ds-sub"><i class="fas fa-square"></i> .btn</h4>
+      <div class="demo"><div class="row">
+        <button type="button" class="btn btn-primary"><i class="fas fa-floppy-disk"></i> Save</button>
+        <button type="button" class="btn btn-secondary"><i class="fas fa-xmark"></i> Cancel</button>
+        <button type="button" class="btn btn-success"><i class="fas fa-check"></i> Approve</button>
+        <button type="button" class="btn btn-danger"><i class="fas fa-trash"></i> Delete</button>
+        <button type="button" class="btn btn-primary" disabled><i class="fas fa-spinner fa-spin"></i> Saving…</button>
+        <button type="button" class="btn rs-pop-ghost">Ghost</button>
+        <button type="button" class="btn rs-pop-alt">Alt</button>
+        <a class="btn ab-wa" href="#buttons"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+      </div></div>
+      <h4 class="ds-sub"><i class="fas fa-heading"></i> .head-btn (tombol halaman)</h4>
+      <div class="demo"><div class="head-btns" style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="head-btn primary" data-tip="Add User"><i class="fas fa-plus"></i><span>Add User</span></button>
+        <button type="button" class="head-btn" data-tip="Export CSV" aria-label="Export CSV"><i class="fas fa-file-csv"></i><span>Export CSV</span></button>
+        <button type="button" class="head-btn" data-tip="Print" aria-label="Print"><i class="fas fa-print"></i><span>Print</span></button>
+        <button type="button" class="head-btn danger" data-tip="Delete all" aria-label="Delete all"><i class="fas fa-trash"></i><span>Delete all</span></button>
+        <button type="button" class="head-btn" data-tip="Disabled" aria-label="Disabled" disabled><i class="fas fa-lock"></i><span>Disabled</span></button>
+      </div></div>
+      <div class="g2" style="margin-top:16px">
+        <div><h4 class="ds-sub"><i class="fas fa-toolbox"></i> .tool-btn · .chip-btn · .close-btn</h4>
+          <div class="demo"><div class="row">
+            <div class="tool-wrap"><button type="button" class="tool-btn" aria-label="Notifications"><i class="fas fa-bell"></i><b class="tool-badge">5</b></button></div>
+            <div class="tool-wrap"><button type="button" class="tool-btn wide" aria-label="Language"><i class="fas fa-language"></i><span class="lang-current">EN</span></button></div>
+            <button type="button" class="chip-btn on"><i class="fas fa-feather"></i> On</button>
+            <button type="button" class="chip-btn"><i class="fas fa-moon"></i> Off</button>
+            <span style="background:var(--navy-primary);color:#fff;padding:4px;border-radius:var(--r-ctrl);display:inline-flex"><button type="button" class="close-btn" aria-label="Close"><i class="fas fa-xmark"></i></button></span>
+          </div></div></div>
+        <div><h4 class="ds-sub"><i class="fas fa-table-cells"></i> .act (aksi baris) · .tb-bulk-btn</h4>
+          <div class="demo"><div class="row">
+            <div class="actions-cell"><button type="button" class="act act-read" aria-label="View"><i class="fas fa-eye"></i></button><button type="button" class="act act-edit" aria-label="Edit"><i class="fas fa-pen"></i></button><button type="button" class="act act-del" aria-label="Delete"><i class="fas fa-trash"></i></button></div>
+            <button type="button" class="tb-bulk-btn"><i class="fas fa-toggle-on"></i> Set status</button>
+            <button type="button" class="tb-bulk-btn danger"><i class="fas fa-trash"></i> Delete</button>
+          </div></div></div>
+      </div>
+    </section>
+
+    <!-- ================= FORM ================= -->
+    <section class="data-section ds-sec" id="forms">
+      <h2 class="sec-h"><i class="fas fa-pen-to-square" style="color:var(--navy-accent)"></i> Form &amp; input</h2>
+      <p class="sec-note"><code>.form-group</code> = label beri ikon di atas kontrol. Bungkus dengan <code>.form-grid</code> (2 kolom; di modal lebar 3–4 kolom otomatis). Semua <code>&lt;select&gt;</code> diganti dropdown bisa dicari: cukup tambah <code>class="ds-select"</code>.</p>
+      <div class="demo"><form class="form-grid" onsubmit="event.preventDefault(); rsOk('Form valid')">
+        <div class="form-group"><label><i class="fas fa-user"></i> Guest name *</label><input required placeholder="e.g. Rina Kusuma"></div>
+        <div class="form-group"><label><i class="fas fa-phone"></i> Phone</label><input type="tel" placeholder="+62 812…"><small>Format internasional</small></div>
+        <div class="form-group"><label><i class="fas fa-chair"></i> Table *</label><select class="ds-select" required data-placeholder="Pick a table"><option value="">Pick a table</option><option>Table 1 · 2 seats</option><option>Table 2 · 4 seats</option><option>Table 3 · 4 seats</option><option>Table 4 · 6 seats</option><option>Terrace 1 · 8 seats</option></select></div>
+        <div class="form-group"><label><i class="fas fa-tags"></i> Tags (multi)</label><select class="ds-select" multiple data-placeholder="Pick tags"><option>VIP</option><option>Birthday</option><option>Allergy</option><option>Window seat</option></select></div>
+        <div class="form-group"><label><i class="fas fa-calendar-day"></i> Date</label><input type="date" value="2026-11-28"></div>
+        <div class="form-group"><label><i class="fas fa-lock"></i> PIN</label><div class="pwd-field"><input type="password" value="1234"><button type="button" class="pwd-eye" aria-label="Show password"><i class="fas fa-eye"></i></button></div></div>
+        <div class="form-group form-full"><label><i class="fas fa-note-sticky"></i> Note</label><textarea rows="3" placeholder="No spice, window seat…"></textarea></div>
+        <div class="form-full"><label class="toggle-row"><span>Send reminder<small>WhatsApp 2 hours before</small></span><input type="checkbox" class="toggle" checked></label></div>
+        <div class="form-group form-full"><label><i class="fas fa-image"></i> Photo</label>
+          <div class="rs-drop" data-max-mb="3"><input type="file" accept="image/*" aria-label="Upload a file"><div class="rs-drop-row"><span class="rs-drop-ico"><i class="fas fa-cloud-arrow-up"></i></span><span class="rs-drop-txt"><strong>Drop a file here or <u>browse</u></strong><small>JPG or PNG · max 3 MB</small></span></div></div></div>
+        <div class="form-actions form-full"><button type="submit" class="btn btn-primary"><i class="fas fa-floppy-disk"></i> Save</button><button type="reset" class="btn btn-secondary"><i class="fas fa-rotate-left"></i> Reset</button></div>
+      </form></div>
+      <h4 class="ds-sub"><i class="fas fa-filter"></i> Filter header (.hf-*) · pencarian global · toggle</h4>
+      <div class="demo"><div class="stack">
+        <div class="hf-strip">
+          <div class="hf-field"><i class="fas fa-magnifying-glass"></i><input type="search" placeholder="Search bills…" aria-label="Search"></div>
+          <div class="hf-field"><i class="fas fa-circle-half-stroke"></i><select class="ds-select" data-placeholder="All status" aria-label="Status"><option value="">All status</option><option>Open</option><option>Paid</option><option>Void</option></select></div>
+          <div class="hf-field"><i class="fas fa-calendar-days"></i><input type="date" value="2026-11-21" aria-label="From"><span class="hf-sep"><i class="fas fa-arrow-right-long"></i></span><input type="date" value="2026-11-28" aria-label="To"></div>
+          <div class="hf-seg" role="group"><button type="button">Today</button><button type="button" class="is-on">7 days</button><button type="button">30 days</button></div>
+          <button type="button" class="hf-clear" aria-label="Clear filters"><i class="fas fa-filter-circle-xmark"></i><span>Clear filters</span></button>
+        </div>
+        <div class="row"><div class="hdr-search-wrap" style="display:block;flex:0 1 320px"><label class="hdr-search"><i class="fas fa-magnifying-glass"></i><input type="search" placeholder="Search pages, users…" aria-label="Search"><span class="hdr-kbd">/</span></label></div>
+          <input type="checkbox" class="toggle" checked aria-label="Toggle on"><input type="checkbox" class="toggle" aria-label="Toggle off"></div>
+      </div></div>
+    </section>
+
+    <!-- ================= PILL BADGE CHIP ================= -->
+    <section class="data-section ds-sec" id="badges">
+      <h2 class="sec-h"><i class="fas fa-tag" style="color:var(--navy-accent)"></i> Pill, badge, chip</h2>
+      <p class="sec-note">Status selalu ditandai warna (tanpa garis bawah). <code>.tb-pill</code> dengan nada <code>ok · warn · bad · off</code> adalah penanda status standar di tabel dan 360° View; buat dari JS dengan <code>DS.pill('Paid','ok')</code>.</p>
+      <div class="demo"><div class="stack">
+        <div class="row"><span class="tb-pill"><i></i>Open</span><span class="tb-pill ok"><i></i>Paid</span><span class="tb-pill warn"><i></i>Waiting</span><span class="tb-pill bad"><i></i>Cancelled</span><span class="tb-pill off"><i></i>Inactive</span></div>
+        <div class="row"><span class="ui-badge"><i class="fas fa-circle-check"></i> Saved</span><span class="ui-badge dirty"><i class="fas fa-circle"></i> Unsaved changes</span><span class="pv-badge">Admin</span><span class="ab-ver">v1.0.0</span><span class="tb-you">YOU</span><span class="role-badge" style="background:var(--navy-accent)">Manager</span><span class="dr-chip"><i class="fas fa-calendar"></i> This month</span></div>
+        <div class="row"><span class="dr-delta up"><i class="fas fa-arrow-trend-up"></i> +12%</span><span class="dr-delta down"><i class="fas fa-arrow-trend-down"></i> −4%</span><span class="dr-delta flat"><i class="fas fa-minus"></i> 0</span><span class="dr-stage">Cooking</span><span class="dr-stage done">Served</span><span class="dr-stage wait">Waiting</span><span class="dr-stage bad">Late</span><em class="dr-chip-bad">2 overdue</em></div>
+        <div class="row"><span class="chip"><i class="fas fa-user"></i>Guests</span><span class="chip" style="--c: var(--success)"><i class="fas fa-check"></i>Paid</span><span class="chip" style="--c: var(--warning)"><i class="fas fa-clock"></i>Due</span><span class="chip" style="--c: var(--danger)"><i class="fas fa-ban"></i>Void</span>
+          <div class="chip-row" style="max-width:220px"><span class="chip"><i class="fas fa-receipt"></i>Total</span><span class="val">Rp 482.000</span></div></div>
+        <div class="row"><span class="n-type n-info"><i class="fas fa-circle-info"></i></span><span class="n-type n-success"><i class="fas fa-circle-check"></i></span><span class="n-type n-warning"><i class="fas fa-triangle-exclamation"></i></span><span class="n-type n-danger"><i class="fas fa-circle-xmark"></i></span>
+          <span class="tool-wrap" style="display:inline-flex"><button type="button" class="tool-btn" aria-label="Alerts"><i class="fas fa-bell"></i><b class="tool-badge">12</b></button></span>
+          <span class="perm-on">ON</span><span class="perm-off">OFF</span><code>inline code</code></div>
+      </div></div>
+    </section>
+
+    <!-- ================= KARTU ================= -->
+    <section class="data-section ds-sec" id="cards">
+      <h2 class="sec-h"><i class="fas fa-square" style="color:var(--navy-accent)"></i> Kartu &amp; panel</h2>
+      <p class="sec-note"><code>.data-section</code> = wadah utama halaman. <code>.lte-card</code> = kartu berjudul yang bisa dilipat. <code>.ui-panel</code> = panel settings. Di style Soft semuanya mendapat garis 1px + bayangan tipis; di Glass jadi panel buram.</p>
+      <div class="g2">
+        <div class="demo plain">
+          <div class="lte-card"><div class="lte-card-header"><h3 class="lte-card-title"><i class="fas fa-clock"></i> Recent Orders</h3>
+            <div class="lte-card-tools"><button type="button" aria-label="Refresh"><i class="fas fa-rotate"></i></button><button type="button" data-ds="collapse" aria-label="Collapse"><i class="fas fa-minus"></i></button></div></div>
+            <div class="lte-card-body"><p style="font-size:14px;color:var(--text-secondary);line-height:1.55">Isi kartu. Tombol <i class="fas fa-minus"></i> melipat badan kartu (<code>data-ds="collapse"</code>).</p></div></div>
+        </div>
+        <div class="demo plain">
+          <div class="ui-panel"><div class="ui-panel-head"><span class="ui-panel-ico"><i class="fas fa-receipt"></i></span><div><h3>Bill settings</h3><p>Tax, service charge and receipt footer</p></div><span class="ui-badge"><i class="fas fa-circle-check"></i> Saved</span></div>
+            <label class="toggle-row" style="margin-bottom:0"><span>Service charge<small>Adds 5% to every bill</small></span><input type="checkbox" class="toggle"></label></div>
+        </div>
+        <div class="demo plain">
+          <div class="pv-card"><span class="pv-ava">RK</span><span class="pv-who"><strong>Rina Kusuma</strong><small>Party of 4 · Table 3 · 19:30</small></span><span class="pv-badge">VIP</span></div>
+          <div style="margin-top:10px"><ul class="pv-list"><li><i class="fas fa-circle-check"></i><span>Table 3 is free at <b>19:30</b></span></li><li class="warn"><i class="fas fa-triangle-exclamation"></i><span>Allergy: <b>peanuts</b></span></li><li class="muted"><i class="fas fa-bell"></i><span>Reminder goes out at 17:30</span></li></ul></div>
+        </div>
+        <div class="demo plain">
+          <div class="data-section state-card"><i class="fas fa-plug-circle-xmark" style="color:var(--danger)"></i><h2>Could not load this section</h2><p>Check your connection and try again.</p><button type="button" class="btn btn-primary"><i class="fas fa-rotate-right"></i> Retry</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KPI ================= -->
+    <section class="data-section ds-sec" id="kpis">
+      <h2 class="sec-h"><i class="fas fa-chart-simple" style="color:var(--navy-accent)"></i> KPI &amp; statistik</h2>
+      <p class="sec-note">Empat bentuk angka ringkas: <code>.small-box</code> (KPI besar, Classic = gradien penuh, Soft = kartu putih ber-aksen), <code>.info-box</code>, <code>.money-tile</code>, dan kartu KPI dashboard <code>.dr-kpi</code> dengan sparkline.</p>
+      <div class="lte-kpi-grid">
+        <div class="small-box bg-navy"><div class="inner"><h3>38</h3><p>Tables in use</p></div><div class="icon"><i class="fas fa-chair"></i></div><button type="button" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></button></div>
+        <div class="small-box bg-info"><div class="inner"><h3>124</h3><p>Bookings today</p></div><div class="icon"><i class="fas fa-calendar-check"></i></div><button type="button" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></button></div>
+        <div class="small-box bg-success"><div class="inner"><h3>Rp 12,4 jt</h3><p>Net sales</p></div><div class="icon"><i class="fas fa-sack-dollar"></i></div><button type="button" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></button></div>
+        <div class="small-box bg-warning"><div class="inner"><h3>7</h3><p>Unpaid bills</p></div><div class="icon"><i class="fas fa-file-invoice-dollar"></i></div><button type="button" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></button></div>
+      </div>
+      <div class="info-box-grid">
+        <div class="info-box"><span class="info-box-icon bg-info"><i class="fas fa-users"></i></span><span class="info-box-content"><span class="info-box-text">Guests</span><span class="info-box-number">312</span></span></div>
+        <div class="info-box"><span class="info-box-icon bg-success"><i class="fas fa-check"></i></span><span class="info-box-content"><span class="info-box-text">Served</span><span class="info-box-number">284</span></span></div>
+        <div class="info-box"><span class="info-box-icon bg-warning"><i class="fas fa-hourglass-half"></i></span><span class="info-box-content"><span class="info-box-text">Waiting</span><span class="info-box-number">19</span></span></div>
+        <div class="info-box"><span class="info-box-icon bg-danger"><i class="fas fa-user-xmark"></i></span><span class="info-box-content"><span class="info-box-text">No-show</span><span class="info-box-number">9</span></span></div>
+      </div>
+      <div class="money-tiles">
+        <button type="button" class="money-tile"><span><i class="fas fa-money-bill-wave"></i>Cash</span><b>Rp 4.820.000</b></button>
+        <button type="button" class="money-tile"><span><i class="fas fa-credit-card"></i>Card</span><b>Rp 6.310.000</b></button>
+        <button type="button" class="money-tile"><span><i class="fas fa-qrcode"></i>QRIS</span><b>Rp 1.350.000</b></button>
+        <button type="button" class="money-tile"><span><i class="fas fa-arrow-right-arrow-left"></i>Refunds</span><b class="neg">−Rp 120.000</b></button>
+      </div>
+      <div class="dr-kpis">
+        <button type="button" class="dr-kpi c1"><div class="dr-kpi-top"><i class="fas fa-sack-dollar"></i><small>Net sales</small><i class="fas fa-arrow-right"></i></div><div class="dr-kpi-val"><b>Rp 12,4 jt</b><span class="dr-delta up"><i class="fas fa-arrow-trend-up"></i> +8%</span></div><div class="dr-kpi-viz" data-spark="line" data-vals="4,6,5,8,7,9"></div><div class="dr-kpi-foot"><i class="fas fa-circle"></i> Best month <b>Nov</b></div></button>
+        <button type="button" class="dr-kpi c2"><div class="dr-kpi-top"><i class="fas fa-users"></i><small>Guests</small><i class="fas fa-arrow-right"></i></div><div class="dr-kpi-val"><b>1.284</b><span class="dr-delta down"><i class="fas fa-arrow-trend-down"></i> −3%</span></div><div class="dr-kpi-viz" data-spark="bars" data-vals="9,7,8,6,7,6"></div><div class="dr-kpi-foot"><i class="fas fa-circle"></i> Avg party <b>3.2</b></div></button>
+        <button type="button" class="dr-kpi c3"><div class="dr-kpi-top"><i class="fas fa-receipt"></i><small>Avg bill</small><i class="fas fa-arrow-right"></i></div><div class="dr-kpi-val"><b>Rp 186.000</b><span class="dr-delta flat"><i class="fas fa-minus"></i> 0</span></div><div class="dr-kpi-viz" data-spark="line" data-vals="5,5,6,5,6,6"></div><div class="dr-kpi-foot"><i class="fas fa-circle"></i> Tips <b>Rp 640.000</b></div></button>
+      </div>
+    </section>
+
+    <!-- ================= TABS ================= -->
+    <section class="data-section ds-sec" id="tabs">
+      <h2 class="sec-h"><i class="fas fa-folder" style="color:var(--navy-accent)"></i> Tab &amp; navigasi</h2>
+      <p class="sec-note">Lima bentuk tab dari kode sumber. Klik untuk mencoba; panel bisa diikat dengan <code>data-panes="grup"</code> pada wadah tab, <code>data-tab="kunci"</code> pada tombol, dan <code>data-pane-of="grup" data-pane="kunci"</code> pada panel.</p>
+      <div class="stack">
+        <div class="demo"><div class="ab-tabs" role="tablist" data-panes="abt"><button type="button" role="tab" class="ab-tab on" data-tab="a"><i class="fas fa-list"></i> All <em>24</em></button><button type="button" role="tab" class="ab-tab" data-tab="b"><i class="fas fa-user-check"></i> Active <em>21</em></button><button type="button" role="tab" class="ab-tab" data-tab="c"><i class="fas fa-user-slash"></i> Inactive <em>3</em></button></div>
+          <p data-pane-of="abt" data-pane="a" style="font-size:14px;color:var(--text-secondary)">Panel <b>All</b> (.ab-tabs — tab halaman / About)</p><p data-pane-of="abt" data-pane="b" hidden style="font-size:14px;color:var(--text-secondary)">Panel <b>Active</b></p><p data-pane-of="abt" data-pane="c" hidden style="font-size:14px;color:var(--text-secondary)">Panel <b>Inactive</b></p></div>
+        <div class="demo"><div class="v360-tabs" style="border:1px solid var(--border-color);border-radius:var(--r-ctrl)"><button type="button" class="active"><i class="fas fa-receipt"></i> Bills <em>4</em></button><button type="button"><i class="fas fa-calendar-check"></i> Bookings <em>2</em></button><button type="button"><i class="fas fa-clock-rotate-left"></i> History <em></em></button></div></div>
+        <div class="g2">
+          <div class="demo"><div class="dr-tabs" role="tablist"><button type="button" class="dr-tab on">By type</button><button type="button" class="dr-tab">By method</button><button type="button" class="dr-tab">By waiter</button></div></div>
+          <div class="demo"><div class="hf-seg" role="group"><button type="button" class="is-on">Day</button><button type="button">Week</button><button type="button">Month</button></div></div>
+        </div>
+        <div class="demo"><div class="pipeline-stages" role="tablist">
+          <button type="button" class="pipeline-stage active" style="--tone: var(--navy-primary)"><span class="pipeline-stage-name">All</span><span class="pipeline-stage-count">42</span></button>
+          <button type="button" class="pipeline-stage" style="--tone: var(--navy-accent)"><span class="pipeline-stage-name">Booked</span><span class="pipeline-stage-count">18</span></button>
+          <button type="button" class="pipeline-stage" style="--tone: var(--warning)"><span class="pipeline-stage-name">Seated</span><span class="pipeline-stage-count">11</span></button>
+          <button type="button" class="pipeline-stage" style="--tone: var(--success)"><span class="pipeline-stage-name">Done</span><span class="pipeline-stage-count">9</span></button>
+          <button type="button" class="pipeline-stage" style="--tone: var(--danger)"><span class="pipeline-stage-name">No-show</span><span class="pipeline-stage-count">4</span></button></div></div>
+        <div class="demo"><div class="set-nav" style="position:static;max-width:300px">
+          <button type="button" class="active"><span class="set-nav-ico"><i class="fas fa-store"></i></span><span class="set-nav-txt"><strong>Restaurant</strong><small>Name, address, logo</small></span></button>
+          <button type="button"><span class="set-nav-ico"><i class="fas fa-receipt"></i></span><span class="set-nav-txt"><strong>Bills</strong><small>Tax, service, footer</small></span></button>
+          <button type="button"><span class="set-nav-ico"><i class="fas fa-bell"></i></span><span class="set-nav-txt"><strong>Notifications</strong><small>Who hears what</small></span></button></div></div>
+        <div class="demo"><nav class="head-crumbs" aria-label="Breadcrumb"><button type="button"><i class="fas fa-house"></i> Home</button><i class="fas fa-chevron-right crumb-sep"></i><span>System</span><i class="fas fa-chevron-right crumb-sep"></i><span class="crumb-now">Users</span></nav></div>
+      </div>
+    </section>
+
+    <!-- ================= TABEL ================= -->
+    <section class="data-section ds-sec" id="tables">
+      <h2 class="sec-h"><i class="fas fa-table" style="color:var(--navy-accent)"></i> Tabel (Tabulator 6.3.1)</h2>
+      <p class="sec-note">Skin Tabulator hanya memakai token. Classic: kepala navy; Soft: kepala tint terang. Bar massal <code>.tb-bar</code> selalu tampil (tombol non-aktif saat 0 dipilih). Di phone kolom tambahan terlipat ke dalam baris dan baris jadi kartu. Buat dengan <code>DS.table(el, opsi, centang)</code>.</p>
+      <div class="tb-bar"><div class="tb-bulk"><span class="tb-bulk-n"><i class="fas fa-square-check"></i> <b id="bSel">0</b> selected</span><button type="button" class="tb-bulk-btn" disabled data-bulk><i class="fas fa-print"></i> Print</button><button type="button" class="tb-bulk-btn danger" disabled data-bulk><i class="fas fa-ban"></i> Void</button></div><span class="tb-count" id="bCount">Showing 0 of 0 bills</span></div>
+      <div id="billTable" class="tb-table"></div>
+      <h4 class="ds-sub"><i class="fas fa-table-list"></i> Tabel HTML statis (.about-roles-table) · skeleton</h4>
+      <div class="g2">
+        <div class="about-table-wrapper"><table class="about-roles-table"><thead><tr><th>Page</th><th>Admin</th><th>Waiter</th><th>Chef</th></tr></thead><tbody>
+          <tr><td>Floor</td><td><span class="perm-on">VAED</span></td><td><span class="perm-on">VE</span></td><td><span class="perm-off">—</span></td></tr>
+          <tr><td>Kitchen Display</td><td><span class="perm-on">VAED</span></td><td><span class="perm-off">—</span></td><td><span class="perm-on">VE</span></td></tr>
+          <tr><td>Bills</td><td><span class="perm-on">VAED</span></td><td><span class="perm-on">VA</span></td><td><span class="perm-off">—</span></td></tr></tbody></table></div>
+        <div class="skeleton-table"><div class="skeleton-table-row"><div class="skeleton skeleton-table-cell"></div><div class="skeleton skeleton-table-cell"></div><div class="skeleton skeleton-table-cell"></div></div><div class="skeleton-table-row"><div class="skeleton skeleton-table-cell"></div><div class="skeleton skeleton-table-cell"></div><div class="skeleton skeleton-table-cell"></div></div><div class="skeleton-table-row"><div class="skeleton skeleton-table-cell"></div><div class="skeleton skeleton-table-cell"></div><div class="skeleton skeleton-table-cell"></div></div></div>
+      </div>
+    </section>
+
+    <!-- ================= MENUS ================= -->
+    <section class="data-section ds-sec" id="menus">
+      <h2 class="sec-h"><i class="fas fa-bars-staggered" style="color:var(--navy-accent)"></i> Menu dropdown</h2>
+      <p class="sec-note">Pola <code>.tool-wrap</code> &gt; tombol + <code>.tool-menu</code>. Klik tombol untuk membuka; klik di luar atau Escape menutup; elemen ber-<code>data-close</code> di dalam menu juga menutup. Isi menu Theme dibuat otomatis oleh <code>data-ds-theme-menu</code>.</p>
+      <div class="demo" style="min-height:430px"><div class="row" style="justify-content:flex-end">
+        <div class="tool-wrap"><button type="button" class="tool-btn" aria-label="Notifications"><i class="fas fa-bell"></i><b class="tool-badge">2</b></button>
+          <div class="tool-menu notif-menu"><div class="tool-head"><strong><i class="fas fa-bell"></i> Notifications</strong><button type="button" class="tool-link">Mark all read</button></div>
+            <div class="notif-body"><button type="button" class="notif-item unread"><span class="n-type n-success"><i class="fas fa-circle-check"></i></span><span><b>Bill paid</b><small>Table 4 · Rp 482.000</small><em>2 min ago</em></span></button>
+              <button type="button" class="notif-item unread"><span class="n-type n-danger"><i class="fas fa-circle-xmark"></i></span><span><b>Order voided</b><small>Order #1042 by Budi</small><em>20 min ago</em></span></button>
+              <button type="button" class="notif-item"><span class="n-type n-info"><i class="fas fa-circle-info"></i></span><span><b>Day started</b><small>Opening cash Rp 500.000</small><em>8 h ago</em></span></button></div>
+            <button type="button" class="tool-foot" data-close><i class="fas fa-list"></i> View all</button></div></div>
+        <div class="tool-wrap"><button type="button" class="tool-btn wide" aria-label="Language"><i class="fas fa-language"></i><span class="lang-current">ID</span></button>
+          <div class="tool-menu lang-menu"><div class="lang-search-wrap"><i class="fas fa-magnifying-glass"></i><input class="lang-search" type="search" placeholder="Search languages…" aria-label="Search languages"></div>
+            <div class="lang-list"><button type="button" class="lang-item"><span class="lang-code">EN</span><span>English</span></button><button type="button" class="lang-item active"><span class="lang-code">ID</span><span>Indonesian</span><i class="fas fa-check lang-check"></i></button><button type="button" class="lang-item"><span class="lang-code">MS</span><span>Malay</span></button><button type="button" class="lang-item"><span class="lang-code">AR</span><span>Arabic</span></button></div></div></div>
+        <div class="tool-wrap"><button type="button" class="tool-btn" aria-label="Theme"><i class="fas fa-palette"></i></button><div class="tool-menu theme-menu" data-ds-theme-menu></div></div>
+        <div class="tool-wrap hdr-user-wrap"><button type="button" class="hdr-user" aria-label="Account menu"><img class="js-logo" alt=""><span class="hdr-user-txt"><b>Ayu Lestari</b><small>Admin</small></span><i class="fas fa-chevron-down"></i></button>
+          <div class="tool-menu user-menu"><div class="user-card"><img class="js-logo" alt=""><span><b>Ayu Lestari</b><small>ayu@contoh.id</small></span></div>
+            <button type="button" class="menu-link"><i class="fas fa-circle-user"></i> My Account</button><button type="button" class="menu-link"><i class="fas fa-palette"></i> UI Customization</button><button type="button" class="menu-link"><i class="fas fa-rotate"></i> Refresh data</button><button type="button" class="menu-link danger"><i class="fas fa-right-from-bracket"></i> Logout</button></div></div>
+      </div></div>
+    </section>
+
+    <!-- ================= MODAL ================= -->
+    <section class="data-section ds-sec" id="modals">
+      <h2 class="sec-h"><i class="fas fa-window-restore" style="color:var(--navy-accent)"></i> Modal</h2>
+      <p class="sec-note">Tiga ukuran: tanpa ukuran = 90vw (form 3+ field, papan), <code>.is-md</code> (daftar pendek / beberapa field), <code>.is-sm</code> (1–2 field). <code>.modal-split</code> = form kiri + preview langsung kanan (di ≤900px jadi tab). Di phone semuanya jadi sheet layar penuh. Buka dengan <code>data-ds-open="#id"</code>; tutup dengan <code>.close-btn</code>, <code>data-ds-close</code>, atau Escape.</p>
+      <div class="demo"><div class="row">
+        <button type="button" class="btn btn-primary" data-ds-open="#mSm"><i class="fas fa-window-minimize"></i> Modal kecil (is-sm)</button>
+        <button type="button" class="btn btn-primary" data-ds-open="#mSplit"><i class="fas fa-table-columns"></i> Modal split + preview</button>
+        <button type="button" class="btn btn-secondary" data-ds-open="#mTour"><i class="fas fa-route"></i> Welcome tour</button>
+      </div></div>
+    </section>
+
+    <!-- ================= POPUPS ================= -->
+    <section class="data-section ds-sec" id="popups">
+      <h2 class="sec-h"><i class="fas fa-comment-dots" style="color:var(--navy-accent)"></i> Dialog &amp; toast (rsPop)</h2>
+      <p class="sec-note">Pengganti alert/confirm/prompt bawaan browser. Satu dialog sekaligus, toast menumpuk di kanan atas (phone: selebar layar; dialog jadi bottom sheet). API mirip SweetAlert: <code>rsPop({...})</code> → Promise <code>{isConfirmed, isDenied, isDismissed, value}</code>.</p>
+      <div class="demo"><div class="row">
+        <button type="button" class="btn btn-success" data-pop="ok"><i class="fas fa-check"></i> Toast sukses</button>
+        <button type="button" class="btn btn-secondary" data-pop="toastw"><i class="fas fa-triangle-exclamation"></i> Toast peringatan</button>
+        <button type="button" class="btn btn-primary" data-pop="info"><i class="fas fa-info"></i> Info</button>
+        <button type="button" class="btn btn-primary" data-pop="confirm"><i class="fas fa-question"></i> Konfirmasi</button>
+        <button type="button" class="btn btn-danger" data-pop="danger"><i class="fas fa-trash"></i> Konfirmasi bahaya</button>
+        <button type="button" class="btn btn-primary" data-pop="ask"><i class="fas fa-keyboard"></i> Prompt input</button>
+        <button type="button" class="btn btn-danger" data-pop="err"><i class="fas fa-xmark"></i> Error + langkah perbaikan</button>
+        <button type="button" class="btn btn-secondary" data-pop="three"><i class="fas fa-code-branch"></i> 3 pilihan</button>
+      </div></div>
+    </section>
+
+    <!-- ================= FEEDBACK ================= -->
+    <section class="data-section ds-sec" id="feedback">
+      <h2 class="sec-h"><i class="fas fa-spinner" style="color:var(--navy-accent)"></i> Loading &amp; state</h2>
+      <p class="sec-note">Aturan sumber: <b>tulis</b> (simpan/hapus) = overlay ber-logo <code>DS.busy('Saving…')</code>; <b>baca</b> = bar tipis di atas <code>DS.loadbar(true)</code>; tampilan pertama = skeleton; sel tabel yang disimpan inline berkedip sendiri.</p>
+      <div class="demo"><div class="row">
+        <button type="button" class="btn btn-primary" id="tryBusy"><i class="fas fa-floppy-disk"></i> Overlay proses (2 dtk)</button>
+        <button type="button" class="btn btn-secondary" id="tryBar"><i class="fas fa-arrows-rotate"></i> Top loadbar (2 dtk)</button>
+      </div>
+      <div class="g3" style="margin-top:16px">
+        <div class="proc-card" style="min-width:0"><img class="js-logo" alt=""><div class="proc-bar"><i></i></div><span>Saving…</span><small>Proc card statis</small></div>
+        <div class="stack"><div class="skeleton" style="height:18px;width:60%"></div><div class="skeleton" style="height:12px"></div><div class="skeleton" style="height:12px;width:80%"></div><div class="skeleton" style="height:60px"></div></div>
+        <div class="v360-empty"><i class="fas fa-inbox"></i><p>No bills yet</p><button type="button" class="btn btn-secondary"><i class="fas fa-plus"></i> New bill</button></div>
+      </div>
+      <div class="row" style="margin-top:14px"><span class="tb-empty"><i class="fas fa-filter-circle-xmark"></i> No bills match these filters <button type="button" class="tb-link">Clear filters</button></span><div class="auth-alert" style="flex:1 1 260px"><i class="fas fa-circle-exclamation"></i> Wrong username or password</div></div>
+      </div>
+    </section>
+
+    <!-- ================= APP SHELL ================= -->
+    <section class="data-section ds-sec" id="shell">
+      <h2 class="sec-h"><i class="fas fa-window-maximize" style="color:var(--navy-accent)"></i> App shell &amp; phone shell</h2>
+      <p class="sec-note"><code>templates/app-shell.html</code>: sidebar (rail ikon + panel), header dua tingkat, filter, tombol halaman, KPI, tabel + bar massal, modal split, dan bottom nav. Di ≤768px berubah jadi phone shell: app bar 56px, sheet ⋮, FAB, kartu filter, bottom nav dengan bubble. Ganti lebar di bawah untuk melihatnya.</p>
+      <div class="frame-bar"><div class="hf-seg" role="group" id="frameW"><button type="button" class="is-on" data-w="100%">Desktop</button><button type="button" data-w="820px">Tablet</button><button type="button" data-w="390px">Phone</button></div>
+        <a class="btn btn-secondary" href="templates/app-shell.html" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Buka penuh</a></div>
+      <div class="frame-wrap"><iframe id="shellFrame" title="App shell template" loading="lazy" src="templates/app-shell.html"></iframe></div>
+    </section>
+
+    <!-- ================= PAGE HEADER ================= -->
+    <section class="data-section ds-sec" id="header">
+      <h2 class="sec-h"><i class="fas fa-heading" style="color:var(--navy-accent)"></i> Page header</h2>
+      <p class="sec-note">Satu kartu, dua tingkat: <b>judul + breadcrumb | alat</b>, lalu <b>filter (kiri) | tombol halaman (kanan)</b>. Garis pemisah muncul sendiri jika ada filter atau tombol (<code>:has()</code>).</p>
+      <div class="demo"><div class="header" style="margin-bottom:0">
+        <div class="head-title"><span class="head-ico"><i class="fas fa-file-invoice-dollar"></i></span><div class="head-txt"><h1>Bills</h1><nav class="head-crumbs"><button type="button"><i class="fas fa-house"></i> Home</button><i class="fas fa-chevron-right crumb-sep"></i><span>Money</span><i class="fas fa-chevron-right crumb-sep"></i><span class="crumb-now">Bills</span></nav></div></div>
+        <div class="head-actions">
+          <div class="head-filters"><div class="hf-strip"><div class="hf-field"><i class="fas fa-magnifying-glass"></i><input type="search" placeholder="Search bills…" aria-label="Search"></div><div class="hf-seg"><button type="button" class="is-on">Today</button><button type="button">7 days</button><button type="button">30 days</button></div><button type="button" class="hf-clear" aria-label="Clear filters"><i class="fas fa-filter-circle-xmark"></i><span>Clear filters</span></button></div></div>
+          <div class="hdr-sheet"><div class="hdr-sheet-page"><div class="head-btns"><button type="button" class="head-btn primary no-fab" data-tip="New Bill"><i class="fas fa-plus"></i><span>New Bill</span></button><button type="button" class="head-btn" data-tip="Export" aria-label="Export"><i class="fas fa-file-export"></i><span>Export</span></button></div></div></div>
+          <div class="header-right"><div class="tool-wrap"><button type="button" class="tool-btn" aria-label="Notifications"><i class="fas fa-bell"></i></button></div></div>
+        </div></div></div>
+    </section>
+
+    <!-- ================= 360 VIEW ================= -->
+    <section class="data-section ds-sec" id="v360">
+      <h2 class="sec-h"><i class="fas fa-id-card" style="color:var(--navy-accent)"></i> 360° View</h2>
+      <p class="sec-note">Detail satu record: pita kepala (navigasi rekam, avatar, judul + status, alat), sisi kiri ±40% (KPI, aksi cepat, kartu detail label | nilai), kanan tab data terkait. Biasanya dibuka sebagai lapisan <code>.rs-layer.v360-layer</code>; di sini ditampilkan inline dengan <code>.v360.is-inline</code>.</p>
+      <div class="v360 is-inline">
+        <div class="v360-head">
+          <div class="v360-nav"><button type="button" aria-label="Previous"><i class="fas fa-chevron-left"></i></button><span>3 / 18</span><button type="button" aria-label="Next"><i class="fas fa-chevron-right"></i></button></div>
+          <span class="v360-avatar"><i class="fas fa-chair"></i></span>
+          <div class="v360-id"><h3>Table 4 · Order #1042</h3><span data-state><span class="st tb-pill warn"><i></i>Cooking</span></span><small>Rina Kusuma · Party of 4 · Budi · opened 19:32</small></div>
+          <div class="v360-tools"><button type="button" class="btn btn-primary"><i class="fas fa-file-invoice-dollar"></i> Make bill</button><button type="button" class="btn btn-secondary" data-print aria-label="Print"><i class="fas fa-print"></i></button><button type="button" class="close-btn" aria-label="Close" data-ds-keep><i class="fas fa-xmark"></i></button></div>
+        </div>
+        <div class="v360-body">
+          <div class="v360-side">
+            <div class="v360-kpis">
+              <button type="button" class="v360-kpi"><span class="v360-kpi-ico"><i class="fas fa-receipt"></i></span><span class="v360-kpi-txt"><small>Order total</small><b>Rp 482.000</b></span></button>
+              <button type="button" class="v360-kpi c1"><span class="v360-kpi-ico"><i class="fas fa-utensils"></i></span><span class="v360-kpi-txt"><small>Items</small><b>9</b></span></button>
+              <button type="button" class="v360-kpi c2"><span class="v360-kpi-ico"><i class="fas fa-clock"></i></span><span class="v360-kpi-txt"><small>At table</small><b>48 min</b></span></button>
+              <button type="button" class="v360-kpi t-danger"><span class="v360-kpi-ico"><i class="fas fa-ban"></i></span><span class="v360-kpi-txt"><small>Voided</small><b class="is-danger">1</b></span></button>
+            </div>
+            <div class="v360-quick"><button type="button"><i class="fas fa-plus"></i> Add items</button><button type="button"><i class="fas fa-right-left"></i> Move table</button><button type="button"><i class="fas fa-paper-plane"></i> Send to kitchen</button></div>
+            <div class="v360-dhead"><i class="fas fa-circle-info"></i> Details</div>
+            <div class="v360-groups">
+              <div class="v360-group"><h5><i class="fas fa-user"></i> Guest</h5><dl class="v360-details"><div><dt>Name</dt><dd>Rina Kusuma</dd></div><div><dt>Phone</dt><dd>+62 812 3456 7890</dd></div><div><dt>Visits</dt><dd>7</dd></div></dl></div>
+              <div class="v360-group"><h5><i class="fas fa-chair"></i> Table</h5><dl class="v360-details"><div><dt>Area</dt><dd>Main hall</dd></div><div><dt>Seats</dt><dd>4</dd></div><div><dt>Waiter</dt><dd>Budi</dd></div></dl></div>
+              <div class="v360-group"><h5><i class="fas fa-money-bill"></i> Money</h5><dl class="v360-details"><div><dt>Tax</dt><dd>Rp 43.800</dd></div><div><dt>Status</dt><dd><span class="st tb-pill warn"><i></i>Unpaid</span></dd></div></dl></div>
+              <div class="v360-group"><h5><i class="fas fa-note-sticky"></i> Notes</h5><dl class="v360-details"><div><dt>Kitchen</dt><dd>No peanuts</dd></div></dl></div>
+            </div>
+            <div class="v360-meta"><i class="fas fa-clock-rotate-left"></i> Updated 2 min ago by Budi</div>
+          </div>
+          <div class="v360-main">
+            <div class="v360-tabs"><button type="button" class="active"><i class="fas fa-utensils"></i> Items <em>9</em></button><button type="button"><i class="fas fa-fire-burner"></i> Kitchen <em>3</em></button><button type="button"><i class="fas fa-clock-rotate-left"></i> History <em></em></button></div>
+            <div class="v360-pane">
+              <div class="v360-bar"><div class="v360-left"><div class="v360-figs"><span>Items <b>9</b></span><span>Sent <b>8</b></span><span>Total <b>Rp 482.000</b></span></div></div>
+                <div class="v360-acts"><button type="button" class="btn btn-primary"><i class="fas fa-plus"></i> Add</button><span class="sep"></span><button type="button" class="btn btn-secondary icon" aria-label="Export"><i class="fas fa-file-export"></i></button></div></div>
+              <div class="about-table-wrapper"><table class="about-roles-table left"><thead><tr><th>Item</th><th>Qty</th><th>Status</th><th style="text-align:right">Price</th></tr></thead><tbody>
+                <tr><td>Nasi Goreng Kampung</td><td>2</td><td><span class="tb-pill ok"><i></i>Served</span></td><td style="text-align:right">Rp 96.000</td></tr>
+                <tr><td>Sate Ayam (10)</td><td>1</td><td><span class="tb-pill warn"><i></i>Cooking</span></td><td style="text-align:right">Rp 65.000</td></tr>
+                <tr><td>Es Teh Manis</td><td>4</td><td><span class="tb-pill ok"><i></i>Served</span></td><td style="text-align:right">Rp 48.000</td></tr>
+                <tr><td>Gado-gado</td><td>1</td><td><span class="tb-pill bad"><i></i>Voided</span></td><td style="text-align:right">Rp 0</td></tr></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="data-section ds-sec" id="dashboard">
+      <h2 class="sec-h"><i class="fas fa-gauge-high" style="color:var(--navy-accent)"></i> Dashboard (dr-*)</h2>
+      <p class="sec-note">Grid 3 kolom (1fr · 2fr · 1fr) yang jadi 2 kolom di ≤1100px dan 1 kolom terurut di phone. Potongan utama: hero, quick tiles, KPI, progres, breakdown, aktivitas. Grafik memakai Chart.js 4.4.0 (dimuat saat perlu) dengan warna dari <code>DS.css('--navy-accent-rgb')</code>.</p>
+      <div class="dr">
+        <div class="dr-col">
+          <section class="dr-hero"><div class="dr-hero-top"><img class="js-logo" alt=""><i class="fas fa-sun"></i></div><div class="dr-hero-name">Good evening, Ayu</div>
+            <div class="dr-hero-row"><div><small>Net sales today</small><b>Rp 12,4 jt</b></div><div class="dr-hero-meta"><span>Covers<strong>312</strong></span><span>Tables<strong>38/46</strong></span></div></div></section>
+          <div class="dr-quick"><button type="button" class="dr-tile"><i class="fas fa-chair"></i>Seat</button><button type="button" class="dr-tile"><i class="fas fa-calendar-plus"></i>Book</button><button type="button" class="dr-tile"><i class="fas fa-cash-register"></i>POS</button><button type="button" class="dr-tile"><i class="fas fa-fire-burner"></i>Kitchen<em>3</em></button></div>
+          <section class="dr-card"><div class="dr-head"><h3><i class="fas fa-bullseye"></i> Today's goal</h3></div>
+            <div class="dr-prog-line"><span>Sales</span><b>Rp 12,4 / 15 jt</b></div><div class="dr-bar"><span style="width:83%"></span></div>
+            <div class="dr-prog-line" style="margin-top:14px"><span>Unpaid</span><b>7 bills</b></div><div class="dr-bar warn"><span style="width:35%"></span></div>
+            <div class="dr-prog-line" style="margin-top:14px"><span>Voids</span><b>4</b></div><div class="dr-bar bad"><span style="width:12%"></span></div></section>
+        </div>
+        <div class="dr-col dr-mid">
+          <div class="dr-kpis">
+            <button type="button" class="dr-kpi c1"><div class="dr-kpi-top"><i class="fas fa-sack-dollar"></i><small>Sales</small><i class="fas fa-arrow-right"></i></div><div class="dr-kpi-val"><b>Rp 12,4 jt</b><span class="dr-delta up"><i class="fas fa-arrow-trend-up"></i> +8%</span></div><div class="dr-kpi-viz" data-spark="line" data-vals="3,5,4,6,8,9"></div></button>
+            <button type="button" class="dr-kpi c4"><div class="dr-kpi-top"><i class="fas fa-user-xmark"></i><small>No-shows</small><i class="fas fa-arrow-right"></i></div><div class="dr-kpi-val"><b>9</b><span class="dr-delta down"><i class="fas fa-arrow-trend-down"></i> +2</span></div><div class="dr-kpi-viz" data-spark="bars" data-vals="3,4,2,5,6,9"></div></button>
+            <button type="button" class="dr-kpi c5"><div class="dr-kpi-top"><i class="fas fa-stopwatch"></i><small>Table time</small><i class="fas fa-arrow-right"></i></div><div class="dr-kpi-val"><b>62 min</b></div>
+              <div class="dr-meter"><span class="m0" style="flex:2"></span><span class="m2" style="flex:5"></span><span class="m3" style="flex:3"></span><span class="m5" style="flex:4"></span></div><div class="dr-meter-key"><span><i class="m0"></i>Open <b>2</b></span><span><i class="m2"></i>Cooking <b>5</b></span><span><i class="m5"></i>Paid <b>4</b></span></div></button>
+          </div>
+          <section class="dr-card"><div class="dr-head"><h3><i class="fas fa-chart-pie"></i> Statistic</h3><span class="dr-chip"><i class="fas fa-calendar"></i> This month</span></div>
+            <div class="dr-tabs"><button type="button" class="dr-tab on">By type</button><button type="button" class="dr-tab">By method</button></div>
+            <ul class="dr-rows"><li><em class="dr-pct" style="background:var(--navy-primary)">54%</em><span>Dine in</span><b>Rp 6,7 jt</b></li><li><em class="dr-pct" style="background:var(--navy-accent)">31%</em><span>Takeaway</span><b>Rp 3,8 jt</b></li><li><em class="dr-pct" style="background:var(--success)">15%</em><span>Delivery</span><b>Rp 1,9 jt</b></li></ul></section>
+        </div>
+        <div class="dr-col dr-right">
+          <section class="dr-card"><div class="dr-head"><h3><i class="fas fa-history"></i> Recent Activity</h3><button type="button" class="dr-ibtn" aria-label="Activity history"><i class="fas fa-arrow-right"></i></button></div>
+            <div class="dr-day">Today</div>
+            <div class="dr-act"><span class="dr-ava">BS</span><div class="dr-act-txt"><b>Budi</b> sent order #1042 to the kitchen<small>19:34</small></div></div>
+            <div class="dr-act"><span class="dr-ava">AL</span><div class="dr-act-txt"><b>Ayu</b> closed bill B-0931<small>Rp 482.000 · cash</small><small>19:20</small></div></div>
+            <div class="dr-act"><span class="dr-ava">CD</span><div class="dr-act-txt"><b>Citra</b> seated Party of 6 at Terrace 1<small>19:02</small></div></div></section>
+          <section class="dr-card"><div class="dr-head"><h3><i class="fas fa-calendar-xmark"></i> Sold out</h3></div><div class="dr-empty"><i class="fas fa-utensils"></i>Nothing is sold out</div></section>
+        </div>
+      </div>
+      <footer class="dr-foot"><span>© 2026 Restaurant</span><span class="dr-foot-links"><button type="button"><i class="fas fa-circle-info"></i> About App</button><button type="button"><i class="fas fa-chart-bar"></i> Reports</button></span></footer>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="data-section ds-sec" id="settings">
+      <h2 class="sec-h"><i class="fas fa-gear" style="color:var(--navy-accent)"></i> Settings</h2>
+      <p class="sec-note">Daftar bagian di kiri (lengket), satu bagian di kanan. Di ≤900px daftar jadi strip horizontal yang bisa digeser.</p>
+      <div class="set-app">
+        <nav class="set-nav" data-panes="set">
+          <button type="button" class="active" data-tab="r"><span class="set-nav-ico"><i class="fas fa-store"></i></span><span class="set-nav-txt"><strong>Restaurant</strong><small>Name, address, logo</small></span></button>
+          <button type="button" data-tab="b"><span class="set-nav-ico"><i class="fas fa-receipt"></i></span><span class="set-nav-txt"><strong>Bills &amp; tax</strong><small>Tax, service charge</small></span></button>
+          <button type="button" data-tab="a"><span class="set-nav-ico"><i class="fas fa-user-shield"></i></span><span class="set-nav-txt"><strong>Account</strong><small>Profile and password</small></span></button>
+        </nav>
+        <div class="set-main">
+          <div class="ui-panel" data-pane-of="set" data-pane="r"><div class="ui-panel-head"><span class="ui-panel-ico"><i class="fas fa-store"></i></span><div><h3>Restaurant</h3><p>Shown on bills and the login page</p></div></div>
+            <div class="form-grid"><div class="form-group"><label><i class="fas fa-signature"></i> Name</label><input value="Warung Senja"></div><div class="form-group"><label><i class="fas fa-coins"></i> Currency</label><select class="ds-select"><option>IDR — Rupiah</option><option>USD — Dollar</option><option>PKR — Rupee</option></select></div>
+              <div class="form-group form-full"><label><i class="fas fa-location-dot"></i> Address</label><input value="Jl. Malioboro 12, Yogyakarta"></div></div>
+            <div class="form-actions"><button type="button" class="btn btn-primary" onclick="rsOk('Settings saved')"><i class="fas fa-floppy-disk"></i> Save</button></div></div>
+          <div class="ui-panel" data-pane-of="set" data-pane="b" hidden><div class="ui-panel-head"><span class="ui-panel-ico"><i class="fas fa-receipt"></i></span><div><h3>Bills &amp; tax</h3><p>Applied to every new bill</p></div><span class="ui-badge dirty"><i class="fas fa-circle"></i> Unsaved</span></div>
+            <label class="toggle-row"><span>Tax 10%<small>PB1 restaurant tax</small></span><input type="checkbox" class="toggle" checked></label><label class="toggle-row"><span>Service 5%</span><input type="checkbox" class="toggle"></label></div>
+          <div class="ui-panel" data-pane-of="set" data-pane="a" hidden><div class="acct-hero"><img class="js-logo" alt=""><div><h2>Ayu Lestari</h2><p>Admin · ayu@contoh.id</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOGIN ================= -->
+    <section class="data-section ds-sec" id="login">
+      <h2 class="sec-h"><i class="fas fa-right-to-bracket" style="color:var(--navy-accent)"></i> Login</h2>
+      <p class="sec-note"><code>templates/login.html</code>: masuk + daftar berdampingan; panel aksen bergeser untuk menukarnya (<code>.lux.up</code>). Di phone panel jadi pita melengkung di atas. Font Montserrat.</p>
+      <div class="frame-bar"><div class="hf-seg" role="group" id="loginW"><button type="button" class="is-on" data-w="100%">Desktop</button><button type="button" data-w="390px">Phone</button></div><a class="btn btn-secondary" href="templates/login.html" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Buka penuh</a></div>
+      <div class="frame-wrap"><iframe id="loginFrame" title="Login template" loading="lazy" src="templates/login.html"></iframe></div>
+    </section>
+
+    <!-- ================= DOMAIN ================= -->
+    <section class="data-section ds-sec" id="domain">
+      <h2 class="sec-h"><i class="fas fa-utensils" style="color:var(--navy-accent)"></i> Modul restoran (restaurant.css)</h2>
+      <p class="sec-note">Komponen khusus domain, tetap memakai token yang sama. Contoh denah meja dan tiket dapur di bawah; daftar prefix kelas ada di dokumentasi.</p>
+      <h4 class="ds-sub"><i class="fas fa-table-cells-large"></i> Kartu meja (floor plan .tp-card)</h4>
+      <div class="tp-grid">
+        <div class="tp-card"><button type="button" class="tp-main"><span class="tp-name"><span><strong>Table 2</strong><small>4 seats</small></span><span class="tp-state"><i></i>Free</span></span>
+          <span class="tp-stage"><span class="tp-art" aria-hidden="true"><span class="tp-ch tp-t"><i></i></span><span class="tp-ch tp-l"><i></i></span><span class="tp-top">2</span><span class="tp-ch tp-r"><i></i></span><span class="tp-ch tp-b"><i></i></span></span></span>
+          <span class="tp-who"><span class="tp-ava"><i class="fas fa-chair"></i></span><span><b>Ready to seat</b><small>Up to 4 guests</small></span></span></button>
+          <div class="fl-acts"><button type="button" class="btn tp-soft"><i class="fas fa-chair"></i> Seat Guests</button></div></div>
+        <div class="tp-card is-occupied"><button type="button" class="tp-main"><span class="tp-name"><span><strong>Table 4</strong><small>6 seats</small></span><span class="tp-state"><i></i>Occupied</span></span>
+          <span class="tp-stage"><span class="tp-art" aria-hidden="true"><span class="tp-ch tp-t"><i class="on"></i><i class="on"></i></span><span class="tp-ch tp-l"><i class="on"></i></span><span class="tp-top">4</span><span class="tp-ch tp-r"><i class="on"></i></span><span class="tp-ch tp-b"><i></i><i></i></span></span><span class="tp-flags"><em class="is-ready"><i class="fas fa-bell-concierge"></i>2 ready</em></span></span>
+          <span class="tp-who"><span class="tp-ava">RK</span><span><b>Rina Kusuma</b><small>Party of 4 · Budi</small></span><em><i class="fas fa-clock"></i>48 min</em></span></button>
+          <div class="fl-acts"><button type="button" class="btn btn-primary"><i class="fas fa-bell-concierge"></i> Mark Served</button></div></div>
+        <div class="tp-card is-reserved"><button type="button" class="tp-main"><span class="tp-name"><span><strong>Terrace 1</strong><small>2 seats</small></span><span class="tp-state"><i></i>Reserved</span></span>
+          <span class="tp-stage"><span class="tp-art" aria-hidden="true"><span class="tp-ch tp-l"><i></i></span><span class="tp-top">T1</span><span class="tp-ch tp-r"><i></i></span></span></span>
+          <span class="tp-who"><span class="tp-ava">DP</span><span><b>Dimas Pratama</b><small>Party of 2</small></span><em><i class="fas fa-clock"></i>20:00</em></span></button>
+          <div class="fl-acts"><button type="button" class="btn tp-soft"><i class="fas fa-calendar-check"></i> View Booking</button></div></div>
+      </div>
+      <h4 class="ds-sub"><i class="fas fa-fire-burner"></i> Tiket dapur (Kitchen Display .kc)</h4>
+      <div class="kds-grid" style="--kz:1">
+        <article class="kc s-on_time is-new"><header class="kc-head"><div class="kc-top"><strong><i class="fas fa-chair"></i>Table 4</strong><time>04:12</time></div><div class="kc-sub"><span>Kitchen</span><b>New · 11 min left</b></div><div class="kc-meter"><i style="width:28%"></i></div></header>
+          <ul class="kc-lines"><li><button type="button" class="kc-line is-done"><span class="kc-qty"><i class="fas fa-check"></i></span><span class="kc-item"><b>Nasi Goreng Kampung</b></span></button></li><li><button type="button" class="kc-line"><span class="kc-qty">1</span><span class="kc-item"><b>Sate Ayam (10)</b><em><i class="fas fa-pen"></i>No peanuts</em></span></button></li></ul>
+          <div class="kc-meta"><span>Budi</span><b>1 of 2 done</b></div><footer class="kc-foot"><button type="button" class="kc-go"><i class="fas fa-check"></i> Ready</button><button type="button" class="kc-alt"><i class="fas fa-bell-concierge"></i> Served</button></footer></article>
+        <article class="kc s-warn"><header class="kc-head"><div class="kc-top"><strong><i class="fas fa-bag-shopping"></i>Takeaway 12</strong><time>12:40</time></div><div class="kc-sub"><span>Grill</span><b>Almost due · 2 min left</b></div><div class="kc-meter"><i style="width:86%"></i></div></header>
+          <div class="kc-note"><i class="fas fa-triangle-exclamation"></i><span>Customer waiting at the counter</span></div>
+          <ul class="kc-lines"><li><button type="button" class="kc-line"><span class="kc-qty">2</span><span class="kc-item"><b>Ayam Bakar</b></span></button></li></ul>
+          <div class="kc-meta"><span>Counter</span></div><footer class="kc-foot"><button type="button" class="kc-go"><i class="fas fa-check"></i> Ready</button><button type="button" class="kc-alt"><i class="fas fa-bell-concierge"></i> Served</button></footer></article>
+        <article class="kc s-late"><header class="kc-head"><div class="kc-top"><strong><i class="fas fa-chair"></i>Table 9</strong><time>21:05</time></div><div class="kc-sub"><span>Kitchen · Round 2</span><b>Late · 6 min over</b></div><div class="kc-meter"><i style="width:100%"></i></div></header>
+          <ul class="kc-lines"><li><button type="button" class="kc-line"><span class="kc-qty">1</span><span class="kc-item"><b>Gurame Asam Manis</b></span></button></li><li><button type="button" class="kc-line is-void" disabled><span class="kc-qty">1</span><span class="kc-item"><b>Cah Kangkung</b></span><span class="kc-tag is-void">Voided</span></button></li></ul>
+          <div class="kc-meta"><span>Citra</span></div><footer class="kc-foot"><button type="button" class="kc-go"><i class="fas fa-check"></i> Ready</button><button type="button" class="kc-alt"><i class="fas fa-bell-concierge"></i> Served</button></footer></article>
+      </div>
+      <p class="sec-note" style="margin-top:14px">Contoh nama, angka, dan meja di halaman ini fiktif.</p>
+    </section>
+  </main>
+</div>
+
+<!-- ================= MODAL CONTOH ================= -->
+<div class="modal-overlay sheet" id="mSm" hidden data-ds-backdrop>
+  <div class="modal modal-form is-sm" role="dialog" aria-modal="true" aria-label="Start the day">
+    <div class="modal-header"><h3><i class="fas fa-sun"></i> Start the day</h3><div class="modal-header-tools"><button type="button" class="close-btn" aria-label="Close"><i class="fas fa-xmark"></i></button></div></div>
+    <div class="modal-body"><div class="form-group"><label><i class="fas fa-money-bill-wave"></i> Opening cash *</label><input type="number" value="500000"></div><label class="toggle-row" style="margin-bottom:0"><span>Count notes<small>Ask for each denomination</small></span><input type="checkbox" class="toggle"></label></div>
+    <div class="modal-foot"><button type="button" class="btn btn-secondary" data-ds-close><i class="fas fa-xmark"></i> Cancel</button><button type="button" class="btn btn-primary" data-ds-close onclick="rsOk('Day started')"><i class="fas fa-play"></i> Start</button></div>
+  </div>
+</div>
+<div class="modal-overlay sheet" id="mSplit" hidden>
+  <div class="modal modal-form modal-split" role="dialog" aria-modal="true" aria-label="New booking">
+    <div class="modal-header"><h3><i class="fas fa-calendar-plus"></i> New booking</h3><div class="modal-header-tools"><button type="button" class="close-btn" aria-label="Fill with demo data" data-ds-keep onclick="rsOk('Demo data filled')"><i class="fas fa-circle-info"></i></button><button type="button" class="close-btn" aria-label="Close"><i class="fas fa-xmark"></i></button></div></div>
+    <div class="split-tabs" role="tablist"><button type="button" class="on" data-pane="form"><i class="fas fa-pen-to-square"></i> Form</button><button type="button" data-pane="preview"><i class="fas fa-eye"></i> Preview</button></div>
+    <div class="split-body">
+      <div class="split-form"><div class="form-grid">
+        <div class="form-group"><label><i class="fas fa-user"></i> Guest *</label><input value="Rina Kusuma"></div>
+        <div class="form-group"><label><i class="fas fa-phone"></i> Phone</label><input value="+62 812 3456 7890"></div>
+        <div class="form-group"><label><i class="fas fa-users"></i> Party size *</label><input type="number" value="4"></div>
+        <div class="form-group"><label><i class="fas fa-calendar-day"></i> Date *</label><input type="date" value="2026-11-28"></div>
+        <div class="form-group"><label><i class="fas fa-clock"></i> Time *</label><input type="time" value="19:30"></div>
+        <div class="form-group"><label><i class="fas fa-chair"></i> Table</label><select class="ds-select" data-placeholder="Any free table"><option value="">Any free table</option><option selected>Table 3 · 4 seats</option><option>Table 4 · 6 seats</option></select></div>
+        <div class="form-group form-full"><label><i class="fas fa-note-sticky"></i> Note</label><textarea rows="3">Allergy: peanuts</textarea></div>
+      </div></div>
+      <aside class="split-preview" aria-live="polite">
+        <div class="pv-label"><i class="fas fa-id-card"></i> Booking</div>
+        <div class="pv-card"><span class="pv-ava">RK</span><span class="pv-who"><strong>Rina Kusuma</strong><small>Party of 4 · Sat 28 Nov · 19:30</small></span><span class="pv-badge">Table 3</span></div>
+        <div class="pv-label"><i class="fas fa-list-check"></i> Checks</div>
+        <ul class="pv-list"><li><i class="fas fa-circle-check"></i><span>Table 3 is free from <b>19:30</b> to <b>21:00</b></span></li><li class="warn"><i class="fas fa-triangle-exclamation"></i><span>Allergy note goes to the kitchen</span></li><li class="muted"><i class="fas fa-bell"></i><span>Reminder at 17:30</span></li></ul>
+      </aside>
+    </div>
+    <div class="modal-foot"><button type="button" class="btn btn-secondary" data-ds-close><i class="fas fa-xmark"></i> Cancel</button><button type="button" class="btn btn-primary" data-ds-close onclick="rsOk('Booking saved')"><i class="fas fa-floppy-disk"></i> Save</button></div>
+  </div>
+</div>
+<div class="modal-overlay" id="mTour" hidden data-ds-backdrop>
+  <div class="modal tour" role="dialog" aria-modal="true" aria-label="Welcome tour">
+    <div class="tour-ico"><i class="fas fa-table-cells-large"></i></div><h3>Your floor</h3><p>Every table drawn with its chairs, area by area. Green is free, red is booked. Tap a table for the next step.</p>
+    <div class="tour-dots"><button type="button" class="on" aria-label="Step 1"></button><button type="button" aria-label="Step 2"></button><button type="button" aria-label="Step 3"></button></div>
+    <div class="tour-foot"><button type="button" class="btn btn-secondary" data-ds-close><i class="fas fa-forward"></i> Skip</button><button type="button" class="btn btn-primary" data-ds-close>Next <i class="fas fa-arrow-right"></i></button></div>
+  </div>
+</div>
+
+<script>
+  /* tangkap markup contoh SEBELUM ds.js / Font Awesome mengubahnya, untuk tombol "Kode" */
+  window.__demoSrc = Array.prototype.map.call(document.querySelectorAll('.demo'), function (d) { return d.innerHTML; });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/js/tabulator.min.js"></script>
+<script src="js/ds.js"></script>
+<script>
+{
+  const $ = (s, el) => (el || document).querySelector(s), $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+  const LOGO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#001f3f"/><circle cx="32" cy="34" r="15" fill="none" stroke="#fff" stroke-width="3"/><circle cx="32" cy="34" r="8" fill="#0074D9"/><path d="M14 14v12M11 14v8a3 3 0 0 0 6 0v-8M50 14c-3 2-4 6-4 10h4v12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>');
+  DS.logo = LOGO; $('#logoImg').src = LOGO; $$('.js-logo').forEach((i) => (i.src = LOGO));
+
+  /* ---------- kode contoh + Copy ---------- */
+  const dedent = (s) => { const ls = s.replace(/^\n+|\s+$/g, '').split('\n'), m = Math.min(...ls.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length)); return ls.map((l) => l.slice(m)).join('\n'); };
+  const copy = (txt, btn) => { const done = () => { const h = btn.innerHTML; btn.innerHTML = '<i class="fas fa-check"></i> Copied'; setTimeout(() => (btn.innerHTML = h), 1400); };
+    try { navigator.clipboard.writeText(txt).then(done, () => rsPop.toast('Copy diblokir browser — pilih teks lalu Ctrl+C', 'warning')); } catch (e) { rsPop.toast('Copy diblokir browser', 'warning'); } };
+  $$('.demo').forEach((d, i) => {
+    const src = dedent(window.__demoSrc[i] || ''), bar = document.createElement('div'); bar.className = 'demo-bar';
+    bar.innerHTML = '<button type="button" class="chip-btn" data-k><i class="fas fa-code"></i> Kode</button>';
+    const box = document.createElement('div'); box.className = 'ds-code'; box.hidden = true;
+    box.innerHTML = '<button type="button" class="chip-btn ds-copy"><i class="fas fa-copy"></i> Copy</button><pre></pre>'; box.querySelector('pre').textContent = src;
+    const wrap = document.createElement('div'); wrap.style.minWidth = '0'; d.before(wrap); wrap.append(d, bar, box);
+    bar.querySelector('[data-k]').onclick = (e) => { box.hidden = !box.hidden; e.currentTarget.classList.toggle('on', !box.hidden); };
+    box.querySelector('.ds-copy').onclick = (e) => copy(src, e.currentTarget);
+  });
+  $('#quickStart').textContent = [
+    '<!-- <head> -->',
+    '<script src="js/ds-boot.js"><\/script>  <!-- atau tempel isinya inline: tema terpasang sebelum paint -->',
+    '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">',
+    '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/css/tabulator.min.css">  <!-- jika ada tabel; SEBELUM ds.css -->',
+    '<link rel="stylesheet" href="css/ds.css">',
+    '',
+    '<!-- akhir <body> -->',
+    '<script src="https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.1/dist/js/tabulator.min.js"><\/script>  <!-- jika ada tabel -->',
+    '<script src="js/ds.js"><\/script>',
+    '',
+    '<!-- ganti tampilan dari JS -->',
+    "DS.setLook({ themeId: 'UIv31', style: 'soft', shape: 'rounded', sidebar: 'navy' });",
+    'DS.setDark(true);'].join('\n');
+  $$('[data-copy-next]').forEach((b) => (b.onclick = () => copy(b.nextElementSibling.textContent, b)));
+
+  /* ---------- swatch token (nilai live) ---------- */
+  const GROUPS = [['Brand (dari palet)', ['--navy-primary', '--navy-dark', '--navy-light', '--navy-hover', '--navy-accent', '--on-accent']],
+    ['Semantik', ['--success', '--warning', '--danger']], ['Permukaan', ['--bg-primary', '--bg-secondary', '--bg-card', '--input-bg', '--table-hover']],
+    ['Teks & tautan', ['--text-primary', '--text-secondary', '--text-muted', '--link']], ['Garis', ['--border-color', '--border-light', '--input-border']],
+    ['Efek', ['--shadow-color', '--shadow-hover', '--skeleton-base', '--skeleton-shine']]];
+  const paintSw = () => { $('#swatches').innerHTML = GROUPS.map(([g, ks]) => '<h4 class="ds-sub"><i class="fas fa-circle"></i> ' + g + '</h4><div class="sw-grid">' + ks.map((k) => '<div class="sw"><div class="sw-c" style="background:var(' + k + ')"></div><div class="sw-m"><b>' + k + '</b><span>' + DS.esc(DS.css(k)) + '</span></div></div>').join('') + '</div>').join(''); };
+
+  /* ---------- palet ---------- */
+  let sec = 'all';
+  $('#palSecs').innerHTML = DS.sections.map(([k, l]) => '<button type="button" class="chip-btn' + (k === 'all' ? ' on' : '') + '" data-sec="' + k + '">' + l + '</button>').join('');
+  const paintPal = () => { const q = ($('#palQ').value || '').toLowerCase(), cur = DS.getLook().id;
+    $('#palGrid').innerHTML = DS.themes.filter((t) => (sec === 'all' || DS.themeSec(t.id) === sec) && (!q || (t.name + ' ' + t.id).toLowerCase().includes(q))).map((t) =>
+      '<button type="button" class="ui-pal' + (cur === t.id ? ' on' : '') + '" data-ds-look="themeId:' + t.id + '"><span class="ui-tick"><i class="fas fa-check"></i></span><span class="ui-pal-sw"><span style="background:' + t.primary + '"></span><span style="background:' + t.secondary + '"></span><span style="background:' + t.accent + '"></span><span style="background:' + t.bg + '"></span></span><span class="ui-pal-meta"><b>' + DS.esc(t.name) + '</b><small>' + t.primary + ' · ' + t.accent + '</small><em>' + t.id + '</em></span></button>').join(''); };
+  $('#palSecs').addEventListener('click', (e) => { const b = e.target.closest('[data-sec]'); if (!b) return; sec = b.dataset.sec; $$('#palSecs .chip-btn').forEach((x) => x.classList.toggle('on', x === b)); paintPal(); });
+  $('#palQ').addEventListener('input', paintPal);
+
+  /* ---------- skala spasi, ikon ---------- */
+  $('#spaceScale').innerHTML = [4, 6, 8, 10, 12, 14, 16, 18, 20, 24].map((n) => '<div class="row" style="gap:12px"><code style="width:48px">' + n + 'px</code><div class="sp-bar" style="width:' + n * 6 + 'px"></div></div>').join('');
+  $('#icoGrid').innerHTML = ['gauge-high', 'table-cells-large', 'calendar-check', 'clipboard-list', 'fire-burner', 'file-invoice-dollar', 'cash-register', 'users', 'user-shield', 'gear', 'bell', 'magnifying-glass', 'palette', 'sliders', 'moon', 'sun', 'plus', 'pen', 'trash', 'eye', 'floppy-disk', 'xmark', 'check', 'print', 'file-csv', 'file-import', 'download', 'filter-circle-xmark', 'chevron-down', 'chevron-right', 'arrow-right', 'ellipsis-vertical', 'bars', 'right-from-bracket', 'circle-user', 'chair', 'utensils', 'bell-concierge', 'receipt', 'money-bill-wave', 'clock', 'triangle-exclamation', 'circle-check', 'circle-info', 'circle-xmark', 'spinner', 'cloud-arrow-up', 'language'].map((n) => '<span><i class="fas fa-' + n + '"></i>fa-' + n + '</span>').join('');
+
+  /* ---------- sparkline (inline SVG, warna = currentColor kartu) ---------- */
+  const spark = (el) => { const v = el.dataset.vals.split(',').map(Number), W = 120, H = 40, n = v.length, mx = Math.max(...v) || 1;
+    if (el.dataset.spark === 'bars') { const bw = W / n; el.innerHTML = '<svg class="dr-spark" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">' + v.map((x, i) => { const h = Math.max(1.5, x / mx * (H - 2)); return '<rect x="' + (i * bw + bw * .18).toFixed(1) + '" y="' + (H - h).toFixed(1) + '" width="' + (bw * .64).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="1.5"' + (i !== n - 1 ? ' opacity=".45"' : '') + '></rect>'; }).join('') + '</svg>'; return; }
+    const p = v.map((x, i) => [(i / (n - 1) * W).toFixed(1), (H - 3 - x / mx * (H - 8)).toFixed(1)]), d = p.map((q, i) => (i ? 'L' : 'M') + q[0] + ' ' + q[1]).join(' ');
+    el.innerHTML = '<svg class="dr-spark" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="' + d + ' L120 40 L0 40 Z"></path><path class="ln" d="' + d + '" vector-effect="non-scaling-stroke"></path><circle cx="' + p[n - 1][0] + '" cy="' + p[n - 1][1] + '" r="2.6"></circle></svg>'; };
+  $$('[data-spark]').forEach(spark);
+
+  /* ---------- tabel Tabulator ---------- */
+  const BW = { open: 'Open', paid: 'Paid', void: 'Void', part: 'Part paid' }, BT = { open: '', paid: 'ok', void: 'bad', part: 'warn' };
+  const bills = [['B-0931', 'Rina Kusuma', 'Table 3', 'Budi', 482000, 'paid'], ['B-0932', 'Walk-in guest', 'Table 1', 'Citra', 126000, 'open'], ['B-0933', 'Dimas Pratama', 'Terrace 1', 'Eka', 318000, 'part'],
+    ['B-0934', 'Gita Maharani', 'Table 6', 'Budi', 95000, 'void'], ['B-0935', 'Hadi Wijaya', 'Table 2', 'Citra', 264000, 'paid'], ['B-0936', 'Walk-in guest', 'Counter', 'Eka', 54000, 'paid'],
+    ['B-0937', 'Lina Marlina', 'Table 9', 'Budi', 712000, 'open'], ['B-0938', 'Joko Susilo', 'Table 5', 'Citra', 188000, 'paid'], ['B-0939', 'Maya Sari', 'Table 7', 'Eka', 402000, 'paid'],
+    ['B-0940', 'Walk-in guest', 'Table 1', 'Budi', 76000, 'open'], ['B-0941', 'Nina Putri', 'Table 8', 'Citra', 233000, 'paid'], ['B-0942', 'Oki Setiawan', 'Table 4', 'Eka', 158000, 'part']]
+    .map(([no, g, tb, w, tot, st], i) => ({ id: i + 1, no, guest: g, table: tb, waiter: w, total: tot, status: st }));
+  const fm = (n) => 'Rp ' + n.toLocaleString('id-ID');
+  const t = DS.table('#billTable', { data: bills, index: 'id',
+    rowFormatter: (row) => { const e = row.getElement(), s = row.getData().status; e.classList.toggle('row-void', s === 'void'); e.classList.toggle('row-warn', s === 'part'); },
+    columns: [
+      { title: 'Bill', field: 'no', minWidth: 170, responsive: 0, formatter: (c) => { const d = c.getRow().getData(); return '<div class="tb-user"><span class="tb-ava">' + d.guest.split(' ').map((x) => x[0]).join('').slice(0, 2) + '</span><span><button type="button" class="tb-link">' + DS.esc(d.no) + '</button><small>' + DS.esc(d.guest) + '</small></span></div>'; } },
+      { title: 'Table', field: 'table', minWidth: 100, responsive: 2 },
+      { title: 'Waiter', field: 'waiter', minWidth: 100, responsive: 3 },
+      { title: 'Total', field: 'total', hozAlign: 'right', headerHozAlign: 'right', sorter: 'number', minWidth: 120, responsive: 0, formatter: (c) => fm(c.getValue()) },
+      { title: 'Status', field: 'status', width: 130, responsive: 1, formatter: (c) => DS.pill(BW[c.getValue()], BT[c.getValue()]) },
+      { title: 'Actions', field: 'id', width: 120, headerSort: false, hozAlign: 'center', responsive: 0, formatter: (c) => '<div class="actions-cell">' + DS.actBtn('read', 'fa-eye', 'View', 'act-read') + DS.actBtn('edit', 'fa-pen', 'Edit', 'act-edit') + DS.actBtn('del', 'fa-ban', 'Void', 'act-del', c.getRow().getData().status === 'void') + '</div>',
+        cellClick: (e, c) => { const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; const d = c.getRow().getData();
+          if (b.dataset.act === 'del') rsPop.confirm({ title: 'Void ' + d.no + '?', text: 'The bill stays in the list, crossed out.', yes: 'Void', danger: true }).then((y) => { if (y) { c.getRow().update({ status: 'void' }); c.getRow().reformat(); rsOk('Bill voided'); } });
+          else if (b.dataset.act === 'edit') DS.openModal('#mSplit'); else rsPop({ icon: 'info', title: d.no, text: d.guest + ' · ' + d.table + ' · ' + fm(d.total) }); } }] }, true);
+  if (t) {
+    const cnt = () => { $('#bCount').textContent = 'Showing ' + t.getDataCount('active') + ' of ' + t.getDataCount() + ' bills'; };
+    t.on('tableBuilt', cnt); t.on('dataFiltered', () => setTimeout(cnt));
+    t.on('rowSelectionChanged', (data) => { $('#bSel').textContent = data.length; $$('[data-bulk]').forEach((b) => (b.disabled = !data.length)); });
+  } else $('#billTable').innerHTML = '<div class="tb-empty"><i class="fas fa-plug-circle-xmark"></i> Tabulator tidak termuat</div>';
+
+  /* ---------- popups ---------- */
+  const POP = {
+    ok: () => rsOk('Saved'),
+    toastw: () => rsPop.toast('Printer is offline', 'warning', 'The bill was saved; print it later.'),
+    info: () => rsPop({ icon: 'info', title: 'Forgot password?', text: 'Please contact your administrator to reset your password.' }),
+    confirm: () => rsAsk('Send to kitchen?', '3 new items for Table 4.', 'Send').then((y) => y && rsOk('Sent')),
+    danger: () => rsAsk('Delete this user?', 'There is no undo.', 'Delete', true).then((y) => y && rsOk('Deleted')),
+    ask: () => rsPop.ask({ title: 'Manager PIN', text: 'Voiding a paid item needs approval.', type: 'password', icon: 'warning', yes: 'Approve', placeholder: 'PIN', validate: (v) => (String(v || '').trim() ? null : 'Enter the PIN') }).then((v) => v != null && rsOk('Approved')),
+    err: () => rsErr({ message: 'This table already has an open order.', help: { title: 'How to fix it', steps: ['Open **Floor** and tap the table', 'Add items to the open order, or close it first'] } }, 'Not saved'),
+    three: () => rsPop({ icon: 'question', title: 'Close this form?', text: 'You have typed something here.', showCancelButton: true, showDenyButton: true, confirmButtonText: 'Close, keep my entries', denyButtonText: 'Discard', cancelButtonText: 'Keep editing' })
+      .then((r) => rsPop.toast(r.isConfirmed ? 'Entries kept' : r.isDenied ? 'Discarded' : 'Still editing', 'info')) };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-pop]'); if (b) POP[b.dataset.pop](); });
+  $('#tryBusy').onclick = () => { const off = DS.busy('Saving…', 'Contoh: 2 detik'); setTimeout(off, 2000); };
+  $('#tryBar').onclick = () => { DS.loadbar(true); setTimeout(() => DS.loadbar(false), 2000); };
+
+  /* ---------- iframe lebar ---------- */
+  const frameSeg = (seg, fr) => $(seg).addEventListener('click', (e) => { const b = e.target.closest('[data-w]'); if (b) $(fr).style.width = b.dataset.w; });
+  frameSeg('#frameW', '#shellFrame'); frameSeg('#loginW', '#loginFrame');
+
+  /* ---------- navigasi + scrollspy ---------- */
+  const main = $('#main'), secs = $$('.ds-sec');
+  const go = (id, push) => { const s = document.getElementById(id); if (!s) return; s.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (push !== false) { try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = id; } }
+    const sb = $('.sidebar'); if (sb.classList.contains('mobile-open')) { sb.classList.remove('mobile-open'); $('.sidebar-overlay').classList.remove('active'); } };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); go(b.dataset.go); } });
+  const mark = (id) => { $$('.sidebar-menu button[data-go]').forEach((b) => b.classList.toggle('active', b.dataset.go === id));
+    const b = $('.sidebar-menu button[data-go="' + id + '"] span'); if (b) $('#crumbNow').textContent = b.textContent; };
+  const io = new IntersectionObserver((es) => { es.forEach((x) => { if (x.isIntersecting) mark(x.target.id); }); }, { root: main, rootMargin: '-10% 0px -80% 0px' });
+  secs.forEach((s) => io.observe(s));
+  const start = location.hash.slice(1); if (start && document.getElementById(start)) setTimeout(() => go(start, false), 60); else mark('intro');
+  window.addEventListener('hashchange', () => go(location.hash.slice(1), false));
+
+  /* ---------- ikut tema ---------- */
+  const repaint = () => { paintSw(); paintPal(); };
+  DS.onLook(() => setTimeout(repaint, 30)); repaint();
+}
+</script>
+</body>
+</html>
